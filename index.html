@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dayanna's Blue Bow Academy — 14-Day Level-Up</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1B2A4A;
+    --navy-deep:#101a30;
+    --sky:#BFE0F5;
+    --sky-pale:#EAF5FC;
+    --white:#FFFFFF;
+    --gold:#C9A24B;
+    --blush:#F4C6D6;
+    --mint:#CDEBD8;
+    --ink:#233252;
+    --shadow: 0 10px 26px rgba(27,42,74,0.14);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    color:var(--ink);
+    background:
+      repeating-linear-gradient(115deg, var(--sky-pale) 0 42px, var(--white) 42px 84px);
+    min-height:100vh;
+  }
+  h1,h2,h3,.brand{font-family:'Playfair Display',serif;}
+
+  /* ===== Bow icon ===== */
+  .bow{display:inline-block; width:1em; height:1em; vertical-align:-0.12em;}
+
+  /* ===== Top bar ===== */
+  .topbar{
+    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color:var(--white);
+    padding:18px 22px;
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    border-bottom:6px solid var(--gold);
+    position:relative;
+  }
+  .topbar::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:-3px; height:3px;
+    background: repeating-linear-gradient(90deg, var(--blush) 0 14px, var(--sky) 14px 28px);
+  }
+  .brand{font-size:26px; font-weight:700; letter-spacing:.3px; display:flex; align-items:center; gap:10px;}
+  .brand small{display:block; font-family:'Poppins',sans-serif; font-weight:500; font-size:12.5px; color:var(--sky); letter-spacing:.12em; text-transform:uppercase;}
+  .stat-row{display:flex; gap:10px; flex-wrap:wrap;}
+  .stat-pill{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.25);
+    border-radius:999px;
+    padding:7px 14px;
+    font-size:13.5px; font-weight:600;
+    display:flex; align-items:center; gap:6px;
+  }
+
+  /* ===== Layout ===== */
+  .shell{display:flex; max-width:1200px; margin:0 auto; min-height:80vh;}
+  nav.side{
+    width:220px; flex:none;
+    background:var(--white);
+    border-right:2px dashed var(--sky);
+    padding:18px 12px 30px;
+  }
+  nav.side .grp-label{font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--gold); font-weight:700; margin:16px 6px 6px;}
+  .navbtn{
+    display:flex; align-items:center; gap:8px;
+    width:100%; text-align:left; border:none; background:transparent;
+    padding:9px 10px; border-radius:12px; font-family:'Poppins',sans-serif;
+    font-size:13.6px; font-weight:600; color:var(--navy); cursor:pointer; margin-bottom:3px;
+    transition:background .15s;
+  }
+  .navbtn:hover{background:var(--sky-pale);}
+  .navbtn.active{background:var(--navy); color:var(--white);}
+  .navbtn .chk{margin-left:auto; font-size:13px;}
+  main{flex:1; padding:26px 30px 60px; min-width:0;}
+
+  /* ===== Cards ===== */
+  .card{
+    background:var(--white);
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    border:1px solid #E7EEF6;
+    padding:24px 26px;
+    margin-bottom:20px;
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";
+    position:absolute; top:0; left:0; right:0; height:8px;
+    background: repeating-linear-gradient(90deg, var(--navy) 0 18px, var(--gold) 18px 22px);
+  }
+  .card h2{margin:6px 0 4px; color:var(--navy); font-size:23px;}
+  .eyebrow{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:700;}
+  .badge{
+    display:inline-flex; align-items:center; gap:5px;
+    background:var(--sky-pale); color:var(--navy); border:1px solid var(--sky);
+    padding:4px 11px; border-radius:999px; font-size:12.5px; font-weight:700;
+  }
+  .pill-row{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0;}
+
+  .home-hero{
+    background:linear-gradient(135deg, var(--navy) 0%, #2b3f6b 100%);
+    color:var(--white); border-radius:22px; padding:30px; margin-bottom:22px;
+    box-shadow:var(--shadow); position:relative; overflow:hidden;
+  }
+  .home-hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle, rgba(201,162,75,.35), transparent 70%);}
+  .home-hero h1{margin:0 0 6px; font-size:32px;}
+  .home-hero p{max-width:560px; line-height:1.55; color:#DCE8F7;}
+  .progress-wrap{margin-top:18px;}
+  .progress-bar{background:rgba(255,255,255,0.18); border-radius:999px; height:16px; overflow:hidden; border:1px solid rgba(255,255,255,.3);}
+  .progress-fill{background:linear-gradient(90deg, var(--gold), var(--blush)); height:100%; width:0%; transition:width .4s;}
+  .level-track{display:flex; justify-content:space-between; margin-top:10px; font-size:11.5px; color:#BFD3EE; font-weight:600;}
+
+  .grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-top:14px;}
+  .mini-stat{background:var(--sky-pale); border-radius:14px; padding:14px; text-align:center; border:1px solid var(--sky);}
+  .mini-stat .num{font-family:'Playfair Display',serif; font-size:26px; color:var(--navy); font-weight:700;}
+  .mini-stat .lab{font-size:11.5px; color:var(--ink); font-weight:600; text-transform:uppercase; letter-spacing:.06em;}
+
+  .video-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--navy); color:var(--white); text-decoration:none;
+    padding:10px 16px; border-radius:12px; font-weight:600; font-size:14px;
+    box-shadow:0 4px 10px rgba(27,42,74,.25);
+  }
+  .video-btn:hover{background:#0f1a33;}
+
+  .notes-box{background:var(--sky-pale); border-left:5px solid var(--navy); border-radius:10px; padding:14px 16px; margin:14px 0; line-height:1.6; font-size:14.5px;}
+
+  .qlist{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:12px;}
+  .qitem{background:#FBFCFE; border:1.5px solid #E4ECF6; border-radius:14px; padding:13px 15px;}
+  .qitem .qtext{font-weight:600; margin-bottom:8px; font-size:14.5px;}
+  .qitem input[type=text]{
+    border:2px solid var(--sky); border-radius:9px; padding:7px 10px; font-size:14px; width:120px; font-family:'Poppins';
+  }
+  .qitem input[type=text]:focus{outline:2px solid var(--navy);}
+  .mc-row{display:flex; gap:8px; flex-wrap:wrap;}
+  .mc-btn{
+    border:2px solid var(--sky); background:var(--white); border-radius:10px; padding:7px 13px;
+    font-weight:600; font-size:13.5px; cursor:pointer; font-family:'Poppins';
+  }
+  .mc-btn.correct{background:var(--mint); border-color:#7CC79E;}
+  .mc-btn.wrong{background:#FBD6D6; border-color:#E58A8A;}
+  .check-btn{
+    margin-left:8px; background:var(--gold); border:none; color:var(--navy-deep); font-weight:700;
+    padding:7px 14px; border-radius:9px; cursor:pointer; font-size:13px;
+  }
+  .fb{font-size:13px; font-weight:700; margin-top:6px; min-height:16px;}
+  .fb.ok{color:#2E8B57;}
+  .fb.no{color:#C0392B;}
+
+  .challenge-box{
+    background:linear-gradient(135deg, var(--gold), #E7CE8F); border-radius:14px; padding:14px 16px; margin-top:16px;
+    border:2px dashed var(--navy);
+  }
+  .challenge-box .qtext{color:var(--navy-deep);}
+
+  .reading-card{background:#FFF7FA; border:1.5px solid var(--blush); border-radius:16px; padding:18px 20px; margin-top:8px;}
+  .story-title{color:#B15A7E; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.08em; margin-bottom:6px;}
+  .passage{font-size:14.8px; line-height:1.7; background:var(--white); border-radius:10px; padding:14px; border:1px solid #F1D6E1;}
+  .highlight-key{display:flex; gap:14px; flex-wrap:wrap; font-size:12px; margin:10px 0; font-weight:600;}
+  .dot{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:4px;}
+  .vocab-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;}
+  .vocab-chip{background:var(--mint); border:1px solid #9ED4B5; border-radius:10px; padding:8px 12px; font-size:13px; max-width:230px;}
+  .vocab-chip b{color:#1E5E3E;}
+
+  textarea.reflect{
+    width:100%; min-height:56px; border:2px solid var(--sky); border-radius:10px; padding:10px; font-family:'Poppins'; font-size:13.5px; resize:vertical;
+  }
+  .conf-row{display:flex; gap:6px; margin-top:6px;}
+  .conf-btn{width:38px; height:38px; border-radius:50%; border:2px solid var(--sky); background:var(--white); cursor:pointer; font-size:16px;}
+  .conf-btn.sel{background:var(--gold); border-color:var(--navy);}
+
+  .gamebreak{background:var(--sky-pale); border-radius:12px; padding:12px 14px; font-size:13.7px; margin-top:14px; display:flex; gap:10px; align-items:flex-start;}
+
+  .complete-btn{
+    margin-top:18px; background:var(--navy); color:var(--white); border:none; padding:11px 22px;
+    border-radius:999px; font-weight:700; cursor:pointer; font-size:14.5px; box-shadow:0 6px 14px rgba(27,42,74,.3);
+  }
+  .complete-btn.done{background:#2E8B57;}
+
+  /* Flashcards */
+  .flash-stage{display:flex; flex-direction:column; align-items:center; gap:16px; padding:10px 0 20px;}
+  .flashcard{
+    width:300px; height:190px; perspective:1200px; cursor:pointer;
+  }
+  .flashcard .inner{position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d;}
+  .flashcard.flipped .inner{transform:rotateY(180deg);}
+  .face{
+    position:absolute; inset:0; border-radius:18px; display:flex; align-items:center; justify-content:center;
+    text-align:center; padding:18px; backface-visibility:hidden; box-shadow:var(--shadow); font-weight:700;
+  }
+  .face.front{background:linear-gradient(135deg, var(--navy), #2c4172); color:var(--white); font-size:20px;}
+  .face.back{background:linear-gradient(135deg, var(--blush), #fbdfe8); color:var(--navy-deep); transform:rotateY(180deg); font-size:14.5px; line-height:1.5;}
+  .flash-controls{display:flex; gap:10px; align-items:center;}
+  .flash-controls button{background:var(--navy); color:white; border:none; border-radius:999px; padding:9px 16px; font-weight:600; cursor:pointer;}
+  .flash-controls select{padding:8px 12px; border-radius:10px; border:2px solid var(--sky); font-family:'Poppins'; font-weight:600;}
+
+  /* Certificate */
+  .cert-wrap{background:var(--white); border:10px double var(--gold); border-radius:6px; padding:40px; text-align:center; max-width:760px; margin:0 auto;}
+  .cert-wrap h1{color:var(--navy); font-size:34px; margin-bottom:6px;}
+  .cert-name{font-family:'Playfair Display',serif; font-style:italic; font-size:30px; color:#B15A7E; border-bottom:2px solid var(--sky); display:inline-block; padding:4px 30px; margin:14px 0;}
+  .cert-input{font-family:'Playfair Display',serif; font-style:italic; font-size:22px; text-align:center; border:none; border-bottom:2px dashed var(--sky); padding:6px; width:340px; margin:10px 0;}
+  .print-btn{background:var(--gold); border:none; padding:10px 20px; border-radius:999px; font-weight:700; cursor:pointer; margin-top:14px;}
+
+  @media print{
+    .topbar, nav.side, .no-print{display:none !important;}
+    main{padding:0;}
+  }
+  @media(max-width:760px){
+    .shell{flex-direction:column;}
+    nav.side{
+      width:100%; display:flex; overflow-x:auto; -webkit-overflow-scrolling:touch;
+      border-right:none; border-bottom:2px dashed var(--sky); white-space:nowrap;
+      padding:10px 8px; gap:4px; position:sticky; top:0; z-index:20; background:var(--white);
+    }
+    nav.side .grp-label{display:none;}
+    .navbtn{flex:none; padding:10px 12px;}
+    main{padding:16px 14px 50px;}
+    .topbar{padding:14px 14px; gap:8px;}
+    .brand{font-size:20px; gap:8px;}
+    .brand small{font-size:11px;}
+    .stat-row{width:100%; justify-content:space-between;}
+    .stat-pill{font-size:12px; padding:6px 9px; flex:1; justify-content:center;}
+    .card{padding:18px 16px; border-radius:16px;}
+    .home-hero{padding:22px 18px;}
+    .home-hero h1{font-size:25px;}
+    .home-hero p{font-size:14px;}
+    .video-btn{width:100%; justify-content:center; text-align:center;}
+    .qitem input[type=text]{width:100%; max-width:160px; min-height:40px; font-size:16px;}
+    .check-btn{margin-left:0; margin-top:8px; display:inline-block;}
+    .mc-btn{font-size:13px; padding:9px 12px; min-height:40px;}
+    .conf-btn{width:42px; height:42px;}
+    .flashcard{width:min(300px, 88vw); height:180px;}
+    .cert-input{width:100%; max-width:320px; font-size:19px;}
+    .cert-wrap{padding:24px 16px; border-width:6px;}
+    .cert-wrap h1{font-size:26px;}
+    .cert-name{font-size:24px; padding:4px 14px;}
+    .flash-controls{flex-wrap:wrap; justify-content:center;}
+  }
+  @media(max-width:400px){
+    .brand{font-size:17px;}
+    .stat-pill{font-size:11px; padding:5px 6px;}
+    .home-hero h1{font-size:21px;}
+    .grid3{grid-template-columns:repeat(auto-fit,minmax(100px,1fr)); gap:8px;}
+    .mini-stat{padding:10px;}
+    .mini-stat .num{font-size:20px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <svg class="bow" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M32 32c-6-10-20-14-26-8s2 20 12 16c-8 6-14 18-6 22s16-10 20-20c4 10 12 26 20 22s2-16-6-22c10 4 18-10 12-16s-20 2-26 8z" fill="#F4C6D6" stroke="#C9A24B" stroke-width="2"/><circle cx="32" cy="32" r="5" fill="#1B2A4A"/></svg>
+    Blue Bow Academy <small>Dayanna's 14-day level-up before 6th grade</small>
+  </div>
+  <div class="stat-row" id="topStats"></div>
+</div>
+
+<div class="shell">
+  <nav class="side" id="sideNav"></nav>
+  <main id="content"></main>
+</div>
+
+<script>
+/* ============================= DATA ============================= */
+
+const DAYS = [
+{n:1, module:"Multiplication Mastery", icon:"✖️", title:"Speed Tricks & Patterns",
+ video:{label:"Multiplication tricks (Khan Academy)", url:"https://www.khanacademy.org/math/arithmetic/multiplication-division"},
+ notes:"Multiplication has patterns you can use instead of only memorizing. <b>x10:</b> add a zero. <b>x9 trick:</b> hold up 10 fingers, fold down the finger for the number you're multiplying — fingers to the left are tens, fingers to the right are ones (for 9×6, fold finger 6: 5 left, 4 right = 54). <b>x4:</b> double the number, then double it again.",
+ practice:[
+   {q:"7 × 2 =", a:"14"},
+   {q:"9 × 6 = (try the 9s trick!)", a:"54"},
+   {q:"5 × 8 =", a:"40"},
+   {q:"4 × 6 = (double-double)", a:"24"}
+ ],
+ challenge:{q:"9 × 12 = ?", a:"108"},
+ game:"Brain Break: Set a timer for 60 seconds and skip-count by 9s as high as you can go (9, 18, 27...). Beat your score tomorrow!"},
+
+{n:2, module:"Multiplication Mastery", icon:"✖️", title:"Bigger Numbers & Fact Families",
+ video:{label:"Multi-digit multiplication (Khan Academy)", url:"https://www.khanacademy.org/math/cc-fourth-grade-math/imp-multiplication-and-division/imp-multi-digit-multiplication/v/multiplying-2-digit-numbers"},
+ notes:"A <b>fact family</b> is a set of 3 numbers linked by multiplication and division. For 6, 7, and 42: 6×7=42, 7×6=42, 42÷6=7, 42÷7=6. Knowing one fact unlocks three more! For 2-digit multiplication, break the number apart by place value (23×4 = 20×4 + 3×4).",
+ practice:[
+   {q:"23 × 4 =", a:"92"},
+   {q:"45 × 3 =", a:"135"},
+   {q:"Fact family for 6, 7, 42 — what is 42 ÷ 6 ?", a:"7"},
+   {q:"8 × 7 =", a:"56"}
+ ],
+ challenge:{q:"34 × 6 = ?", a:"204"},
+ game:"Brain Break: Quiz a family member with 5 random multiplication facts and see how many you get in under 20 seconds."},
+
+{n:3, module:"Division Detective", icon:"🔍", title:"Division Basics",
+ video:{label:"Understanding division (Khan Academy)", url:"https://www.khanacademy.org/math/cc-third-grade-math/intro-to-division"},
+ notes:"Division splits a total into equal groups. It's the opposite of multiplication — if you know 6×8=48, then you also know 48÷6=8 and 48÷8=6. Always ask: 'how many equal groups?' or 'how many in each group?'",
+ practice:[
+   {q:"36 ÷ 6 =", a:"6"},
+   {q:"81 ÷ 9 =", a:"9"},
+   {q:"56 ÷ 8 =", a:"7"},
+   {q:"45 ÷ 5 =", a:"9"}
+ ],
+ challenge:{q:"96 ÷ 8 = ?", a:"12"},
+ game:"Brain Break: Grab 20 small objects (buttons, cereal) and split them into 4 equal groups. Check your division!"},
+
+{n:4, module:"Division Detective", icon:"🔍", title:"Long Division Steps",
+ video:{label:"Long division (Khan Academy)", url:"https://www.khanacademy.org/math/cc-fourth-grade-math/imp-multiplication-and-division/imp-division-with-remainders/v/basic-long-division"},
+ notes:"Long division follows 4 repeating steps — remember them as <b>D.M.S.B.</b>: <b>D</b>ivide, <b>M</b>ultiply, <b>S</b>ubtract, <b>B</b>ring down. If numbers don't divide evenly, what's left over is the <b>remainder</b>.",
+ practice:[
+   {q:"84 ÷ 4 =", a:"21"},
+   {q:"156 ÷ 3 =", a:"52"},
+   {q:"91 ÷ 7 =", a:"13"},
+   {q:"245 ÷ 5 =", a:"49"}
+ ],
+ challenge:{q:"372 ÷ 6 = ?", a:"62"},
+ game:"Brain Break: Detective mission — 'solve' the case of 100 ÷ 8 and figure out the remainder (clue: it's not zero!)."},
+
+{n:5, module:"Fraction Princess", icon:"👑", title:"Equivalent Fractions & Simplifying",
+ video:{label:"Equivalent fractions (Khan Academy)", url:"https://www.khanacademy.org/math/arithmetic/fraction-arithmetic/fraction-basics/v/equivalent-fractions"},
+ notes:"Fractions are <b>equivalent</b> if they show the same amount, like 1/2 = 2/4 = 4/8. Multiply or divide the top AND bottom by the same number to find equivalent fractions. To <b>simplify</b>, divide both parts by their greatest common factor until you can't anymore.",
+ practice:[
+   {q:"1/2 = ?/8  — what number goes on top?", a:"4"},
+   {q:"Simplify 6/8 (write as a/b, e.g. 3/4)", a:"3/4"},
+   {q:"Simplify 9/12", a:"3/4"},
+   {q:"Is 2/3 equal to 4/6? (yes/no)", a:"yes"}
+ ],
+ challenge:{q:"Simplify 18/24 (write as a/b)", a:"3/4"},
+ game:"Brain Break: Fold a piece of paper into fourths, then eighths. Shade 1/2 one way and 4/8 the other — same amount!"},
+
+{n:6, module:"Fraction Princess", icon:"👑", title:"Adding & Subtracting Fractions",
+ video:{label:"Adding fractions (Khan Academy)", url:"https://www.khanacademy.org/math/cc-fifth-grade-math/imp-fractions-2/imp-adding-and-subtracting-fractions-with-unlike-denominators/v/adding-fractions-with-unlike-denominators"},
+ notes:"Same denominator? Just add or subtract the numerators. Different denominators? First find a common denominator (a number both bottoms divide into), rewrite both fractions, then add or subtract.",
+ practice:[
+   {q:"1/4 + 2/4 =", a:"3/4"},
+   {q:"3/5 − 1/5 =", a:"2/5"},
+   {q:"1/2 + 1/4 = (hint: common denominator 4)", a:"3/4"},
+   {q:"2/3 − 1/6 = (hint: common denominator 6)", a:"1/2"}
+ ],
+ challenge:{q:"3/4 + 5/8 = ? (write as a/b, improper is ok e.g. 11/8)", a:"11/8"},
+ game:"Brain Break: Cut a sandwich or paper 'pizza' into eighths — combine slices to show 3/8 + 2/8."},
+
+{n:7, module:"Fraction Princess", icon:"👑", title:"Comparing Fractions & Word Problems",
+ video:{label:"Comparing fractions (Khan Academy)", url:"https://www.khanacademy.org/math/cc-fourth-grade-math/imp-fractions-3/imp-comparing-fractions/v/comparing-fractions"},
+ notes:"To compare fractions, either use a common denominator or picture them as slices of the same pizza — the one covering more of the pizza is bigger. In word problems, draw the model (pizza, cake, cookies) before you calculate.",
+ practice:[
+   {q:"Charlotte's cake has 8 slices. She sells 3. What fraction is LEFT? (a/b)", a:"5/8"},
+   {q:"Which is bigger: 3/5 or 2/3? (type the bigger fraction)", a:"2/3"},
+   {q:"Compare 4/10 and 2/5 — are they equal? (yes/no)", a:"yes"},
+   {q:"A ribbon is cut into 6 equal pieces. Charlotte uses 4 for bows. What fraction is used? (a/b)", a:"4/6"}
+ ],
+ challenge:{q:"Put in order from LEAST to greatest: 1/2, 3/8, 5/6 (type smallest first, separated by commas)", a:"3/8,1/2,5/6"},
+ game:"Brain Break: Draw 3 same-size rectangles. Shade 1/2, 3/8, and 5/6 to see which is really biggest."},
+
+{n:8, module:"Decimal Dash", icon:"💵", title:"Decimals & Money",
+ video:{label:"Decimals (Khan Academy)", url:"https://www.khanacademy.org/math/cc-fifth-grade-math/imp-decimals"},
+ notes:"Decimal place value: the first spot after the decimal point is <b>tenths</b>, the next is <b>hundredths</b> — just like cents in money! To add or subtract decimals, line up the decimal points first. 3/4 as a decimal is 0.75.",
+ practice:[
+   {q:"$3.25 + $1.40 =", a:"4.65"},
+   {q:"$10.00 − $6.75 =", a:"3.25"},
+   {q:"Which is bigger: 0.6 or 0.45? (type the bigger one)", a:"0.6"},
+   {q:"Write 3/4 as a decimal", a:"0.75"}
+ ],
+ challenge:{q:"Charlotte sells 3 bows for $4.25 each. What's the total?", a:"12.75"},
+ game:"Brain Break: Grab real (or pretend) coins and make exactly $1.35 using the fewest coins possible."},
+
+{n:9, module:"Beginning Algebra", icon:"🧮", title:"Variables & Expressions",
+ video:{label:"Intro to variables (Khan Academy)", url:"https://www.khanacademy.org/math/pre-algebra/pre-algebra-equations-expressions"},
+ notes:"A <b>variable</b> is a letter that stands for an unknown number. An <b>expression</b> is a math phrase with numbers, variables, and operations (no equal sign). 'Five more than x' becomes x + 5. To <b>evaluate</b> an expression, substitute a number in for the variable.",
+ practice:[
+   {q:"Write an expression: 'five more than x'", a:"x+5"},
+   {q:"Evaluate 3x when x = 4", a:"12"},
+   {q:"Write an expression: 'a number n divided by 2'", a:"n/2"},
+   {q:"Evaluate n − 7 when n = 15", a:"8"}
+ ],
+ challenge:{q:"Evaluate 2x + 3 when x = 6", a:"15"},
+ game:"Brain Break: Pick a mystery number, don't tell anyone — give a friend an expression like 'my number times 2 plus 1 = 11' and have them solve for your number."},
+
+{n:10, module:"Beginning Algebra", icon:"🧮", title:"One-Step Equations",
+ video:{label:"Solving one-step equations (Khan Academy)", url:"https://www.khanacademy.org/math/pre-algebra/pre-algebra-equations-expressions/pre-algebra-one-step-equations/v/one-step-equation-intuition"},
+ notes:"An equation has an equal sign — both sides must always balance, like a seesaw. To solve, do the <b>opposite (inverse) operation</b> to both sides: undo addition with subtraction, undo multiplication with division, and so on.",
+ practice:[
+   {q:"x + 5 = 12, x = ?", a:"7"},
+   {q:"y − 3 = 10, y = ?", a:"13"},
+   {q:"4x = 20, x = ?", a:"5"},
+   {q:"n / 3 = 6, n = ?", a:"18"}
+ ],
+ challenge:{q:"7x = 63, x = ?", a:"9"},
+ game:"Brain Break: Use a real balance/seesaw idea — put 5 books on one side, ask 'how many go on the other side to balance if 2 are already there?' (that's x + 2 = 5)."},
+
+{n:11, module:"Geometry Grid", icon:"📐", title:"Area & Perimeter",
+ video:{label:"Area and perimeter (Khan Academy)", url:"https://www.khanacademy.org/math/basic-geo/basic-geo-area-and-perimeter"},
+ notes:"<b>Perimeter</b> is the distance AROUND a shape — add up all the sides. <b>Area</b> is the space INSIDE a shape. For a rectangle: Area = length × width. For a triangle: Area = 1/2 × base × height.",
+ practice:[
+   {q:"Rectangle 5 by 3 — Area?", a:"15"},
+   {q:"Rectangle 5 by 3 — Perimeter?", a:"16"},
+   {q:"Triangle: base 6, height 4 — Area?", a:"12"},
+   {q:"Square with side 7 — Perimeter?", a:"28"}
+ ],
+ challenge:{q:"Rectangle: length 12, width 5 — what is the AREA?", a:"60"},
+ game:"Brain Break: Measure your bedroom door with a ruler or tape measure and calculate its area."},
+
+{n:12, module:"Geometry Grid", icon:"📐", title:"Volume & Coordinate Grid",
+ video:{label:"Volume of rectangular prisms (Khan Academy)", url:"https://www.khanacademy.org/math/basic-geo/basic-geo-volume-surface-area"},
+ notes:"<b>Volume</b> measures the space INSIDE a 3D shape: Volume = length × width × height. On a <b>coordinate grid</b>, points are written (x, y) — x tells you how far left/right, y tells you how far up/down. Positive-positive points land in Quadrant I (top right).",
+ practice:[
+   {q:"Volume: length 4, width 3, height 2", a:"24"},
+   {q:"Point (3, 4) is in which quadrant? (type I, II, III, or IV)", a:"I"},
+   {q:"Volume of a cube with side 5", a:"125"},
+   {q:"Point (-2, 3) is in which quadrant? (type I, II, III, or IV)", a:"II"}
+ ],
+ challenge:{q:"Volume: length 6, width 4, height 3", a:"72"},
+ game:"Brain Break: Build a small box shape from building blocks or sugar cubes and count how many cubes fill it — that's the volume!"},
+
+{n:13, module:"Boss Battle", icon:"⚔️", title:"Mixed Review + Word Problem Bootcamp",
+ video:{label:"Word problem strategies (Khan Academy)", url:"https://www.khanacademy.org/math/pre-algebra/pre-algebra-arith-prop"},
+ notes:"Big Word Problem Secret — use <b>G.U.C.C.</b>: <b>G</b>iven info, <b>U</b>nknown (what's being asked), <b>C</b>hoose the operation, <b>C</b>heck your answer. Today mixes everything you've learned so far!",
+ practice:[
+   {q:"8 × 7 =", a:"56"},
+   {q:"72 ÷ 9 =", a:"8"},
+   {q:"3/4 − 1/4 =", a:"1/2"},
+   {q:"5x = 45, x = ?", a:"9"},
+   {q:"Rectangle 6 by 4 — area?", a:"24"},
+   {q:"Charlotte earns $4.50 per bow and sells 5 bows. How much does she earn in total?", a:"22.5"}
+ ],
+ challenge:{q:"Charlotte has $30. She spends $12.75 on ribbon and $8.50 on glue. How much money does she have LEFT?", a:"8.75"},
+ game:"Boss Battle Bonus: Time yourself doing all 6 questions above — try to beat your time tomorrow on Day 14!"},
+];
+
+/* Reading passages — Charlotte's Bow Boutique serial story */
+const READING = [
+{title:"Chapter 1: The Big Idea", passage:"Charlotte loved bows more than anything — striped bows, polka-dot bows, sparkly gold bows. One afternoon she counted her allowance and had an idea: what if she made bows and sold them to friends at school? She grabbed a notebook and wrote 'Charlotte's Bow Boutique' across the top in her best handwriting. Her hands were shaking with excitement. This was going to be her very first business.",
+ mc:[{q:"What is the main idea of this passage?", options:["Charlotte is bored at school","Charlotte decides to start a bow business","Charlotte loses her allowance"], a:1},
+     {q:"What supporting detail shows Charlotte's excitement?", options:["Her hands were shaking","She counted her allowance slowly","She forgot her notebook"], a:0},
+     {q:"What kind of bows does Charlotte like? (choose all that apply is not needed, pick the best answer)", options:["Only plain white bows","Striped, polka-dot, and gold bows","She doesn't like bows"], a:1}],
+ vocab:[{w:"allowance", d:"money given regularly, often for chores"},{w:"boutique", d:"a small shop that sells special items"}],
+ inference:{q:"Based on the passage, how do you think Charlotte feels about her new idea?", options:["Nervous but excited","Angry","Bored"], a:0}},
+
+{title:"Chapter 2: Counting the Cost", passage:"Before Charlotte could sell a single bow, she needed supplies: ribbon, glue, and hair clips. She listed the prices in her notebook and added them up carefully, checking her work twice. 'If I want to make a profit,' she said to her mom, 'I have to charge more than the supplies cost.' Her mom smiled and said that was exactly how real businesses worked.",
+ mc:[{q:"What is the main idea?", options:["Charlotte plans her costs before selling bows","Charlotte's mom makes bows","Charlotte forgets her list"], a:0},
+     {q:"Which detail shows Charlotte being careful?", options:["She guessed the prices","She checked her math twice","She threw away her notebook"], a:1},
+     {q:"What does Charlotte need to buy?", options:["Ribbon, glue, and clips","Paint and paper","Shoes and socks"], a:0}],
+ vocab:[{w:"supplies", d:"materials needed to make or do something"},{w:"profit", d:"the money left after subtracting costs"}],
+ inference:{q:"Why does Charlotte need to charge more than her supplies cost?", options:["To make a profit","To waste money","Because her mom told her to"], a:0}},
+
+{title:"Chapter 3: The First Order", passage:"Charlotte's best friend Maya asked for three navy bows and two pink ones. Charlotte felt a flutter of nerves — this was her very first real order! She carefully wrote down exactly what Maya wanted and double-checked the colors before starting. 'Getting the details right,' she thought, 'is just as important as making the bows look pretty.'",
+ mc:[{q:"What is the main idea?", options:["Charlotte gets her first customer order","Maya doesn't like bows","Charlotte quits her business"], a:0},
+     {q:"What detail shows Charlotte is nervous but responsible?", options:["She ignored the order","She double-checked the details","She lost the notebook"], a:1},
+     {q:"How many bows did Maya order in total?", options:["Three","Five","Two"], a:1}],
+ vocab:[{w:"flutter", d:"a quick, light feeling of nervousness or excitement"},{w:"double-check", d:"to look over something again to make sure it's right"}],
+ inference:{q:"What can you infer about Charlotte's personality from this passage?", options:["She is careless","She is detail-oriented and responsible","She dislikes her friends"], a:1}},
+
+{title:"Chapter 4: Splitting the Ribbon", passage:"Charlotte bought one long roll of ribbon and needed to divide it evenly among 6 bows. She measured carefully with a ruler, marking each section before cutting. Long division wasn't her favorite subject, but she realized it was exactly what she needed to make sure every bow used the same amount of ribbon — no more, no less.",
+ mc:[{q:"What is the main idea?", options:["Charlotte divides ribbon evenly using division","Charlotte throws away the ribbon","Charlotte doesn't need math"], a:0},
+     {q:"What tool did Charlotte use to measure?", options:["A ruler","A calculator","A scale"], a:0},
+     {q:"Why did Charlotte need long division?", options:["To count her money","To split ribbon evenly among 6 bows","To find the area of a room"], a:1}],
+ vocab:[{w:"divide", d:"to split into equal parts"},{w:"section", d:"one part of something bigger"}],
+ inference:{q:"How do you think Charlotte felt after successfully measuring the ribbon?", options:["Proud and capable","Confused forever","Disappointed"], a:0}},
+
+{title:"Chapter 5: Half of a Half", passage:"Charlotte's little brother wanted to help by cutting felt circles for the bow centers. She gave him half the sheet of felt. He then gave half of HIS half to their cousin who wanted to try too. Charlotte realized this was a great chance to talk about equivalent fractions — 1/4 of the original sheet was exactly the same no matter how you got there.",
+ mc:[{q:"What is the main idea?", options:["Charlotte teaches her brother about fractions through sharing felt","Charlotte refuses to share supplies","Her brother ruins the felt"], a:0},
+     {q:"What fraction did the cousin end up with?", options:["1/2","1/4","3/4"], a:1},
+     {q:"What supporting detail shows teamwork?", options:["Everyone shared the felt","Charlotte kept it all to herself","The felt was thrown away"], a:0}],
+ vocab:[{w:"equivalent", d:"equal in value or amount"},{w:"original", d:"the first or starting version of something"}],
+ inference:{q:"Why might Charlotte want her family involved in the business?", options:["She dislikes working alone","It makes the work faster and more fun as a team","She has no other choice"], a:1}},
+
+{title:"Chapter 6: Adding It All Up", passage:"By the end of the first week, Charlotte had sold bows to three different friends. She added the fractions of ribbon used for each order to see how much was left on the roll. It took patience to find common denominators, but writing each step down kept her organized and helped her avoid silly mistakes.",
+ mc:[{q:"What is the main idea?", options:["Charlotte tracks her ribbon usage using fraction addition","Charlotte forgets her orders","Charlotte stops selling bows"], a:0},
+     {q:"What helped Charlotte avoid mistakes?", options:["Guessing the answers","Writing each step down","Skipping steps"], a:1},
+     {q:"How many friends had Charlotte sold to by the end of week one?", options:["Three","Ten","One"], a:0}],
+ vocab:[{w:"patience", d:"the ability to stay calm while working through something difficult"},{w:"organized", d:"arranged in a clear, orderly way"}],
+ inference:{q:"What lesson is this chapter mainly teaching?", options:["Careful steps prevent mistakes","Fractions are impossible","Business is easy"], a:0}},
+
+{title:"Chapter 7: The Cake Sale Comparison", passage:"At the school bake sale next door, Charlotte noticed a cake cut into 8 slices, with 3 already sold. Curious, she figured out what fraction remained. She compared it to her own bow supply, cut into sixths, to see which was 'more full.' Comparing fractions with different denominators, she realized, was just like comparing bows and cake — you had to look closely at the whole picture.",
+ mc:[{q:"What is the main idea?", options:["Charlotte compares fractions using a real cake example","Charlotte buys the whole cake","Charlotte forgets about fractions"], a:0},
+     {q:"How many slices did the cake originally have?", options:["6","8","3"], a:1},
+     {q:"What fraction of the cake was sold?", options:["3/8","5/8","1/2"], a:0}],
+ vocab:[{w:"remained", d:"was left over"},{w:"compare", d:"to look at two things to see how they are similar or different"}],
+ inference:{q:"Why does comparing fractions require looking at the 'whole picture'?", options:["Because the wholes might be different sizes","Because fractions never matter","Because cake is always bigger than bows"], a:0}},
+
+{title:"Chapter 8: Counting Change", passage:"Charlotte's cash box was starting to fill up with bills and coins. She counted every cent using decimals — $4.25 here, $3.50 there — lining up the decimal points just like she'd practiced. When a customer paid with a ten-dollar bill for a $6.75 bow, Charlotte confidently counted back the correct change without a calculator.",
+ mc:[{q:"What is the main idea?", options:["Charlotte uses decimals to manage her bow money","Charlotte loses her cash box","Charlotte can't count change"], a:0},
+     {q:"How did Charlotte make sure her decimal math was correct?", options:["She lined up the decimal points","She guessed","She ignored the cents"], a:0},
+     {q:"How much change should Charlotte give for a $10 bill on a $6.75 item?", options:["$3.25","$4.00","$3.75"], a:0}],
+ vocab:[{w:"confidently", d:"in a way that shows belief in your own ability"},{w:"decimal point", d:"the dot that separates whole numbers from parts of a number"}],
+ inference:{q:"What does this chapter suggest about how Charlotte's math skills are growing?", options:["She now uses math automatically in real situations","She avoids math whenever possible","She needs a calculator for everything"], a:0}},
+
+{title:"Chapter 9: The Mystery Number", passage:"Charlotte wanted to know how many bows she needed to sell to reach her savings goal of $50. She let 'x' stand for the unknown number of bows and wrote an expression: 5x, since each bow earned her $5. Turning a real question into a math expression felt like solving a mystery — and finding x felt like cracking a secret code.",
+ mc:[{q:"What is the main idea?", options:["Charlotte uses a variable to solve a real problem","Charlotte forgets her savings goal","Charlotte stops selling bows"], a:0},
+     {q:"What did the variable x represent in this passage?", options:["The price of ribbon","The number of bows Charlotte needs to sell","The number of friends Charlotte has"], a:1},
+     {q:"How much does Charlotte earn per bow?", options:["$5","$10","$1"], a:0}],
+ vocab:[{w:"variable", d:"a letter used to represent an unknown number"},{w:"goal", d:"something a person is working to achieve"}],
+ inference:{q:"Why might using a variable be helpful, even before you know the answer?", options:["It lets you write and solve the problem step by step","It makes the problem impossible","It removes the need for math"], a:0}},
+
+{title:"Chapter 10: Balancing the Books", passage:"Charlotte's little cousin asked how she always seemed to know exactly the right price to charge. Charlotte explained that solving for an unknown was like keeping a scale balanced — whatever you do to one side of an equation, you must do to the other. It was the same idea whether you were balancing an equation or balancing a budget.",
+ mc:[{q:"What is the main idea?", options:["Solving equations is like keeping a balance","Charlotte's cousin dislikes math","Charlotte gives up pricing her bows"], a:0},
+     {q:"What comparison does Charlotte make in this passage?", options:["An equation is like a balanced scale","A bow is like a cake","Money is like ribbon"], a:0},
+     {q:"Who asked Charlotte the question in this passage?", options:["Her mom","Her little cousin","Her teacher"], a:1}],
+ vocab:[{w:"balanced", d:"having equal amounts on both sides"},{w:"budget", d:"a plan for how to spend and save money"}],
+ inference:{q:"What lesson does Charlotte pass on to her cousin?", options:["Equations must always stay balanced on both sides","Money doesn't matter","Bows are more important than math"], a:0}},
+
+{title:"Chapter 11: Measuring the Table", passage:"For the school fair, Charlotte needed a display table just the right size. She measured the length and width of the table to calculate its area so she'd know how many bows could be laid out, and measured all the way around the edge to know how much ribbon trim she'd need for the perimeter.",
+ mc:[{q:"What is the main idea?", options:["Charlotte uses area and perimeter to plan her display","Charlotte cancels the fair","Charlotte forgets to measure"], a:0},
+     {q:"Why did Charlotte need the AREA?", options:["To know how many bows fit on the table","To know how tall the table is","To know the color of the table"], a:0},
+     {q:"Why did Charlotte need the PERIMETER?", options:["To know how much trim ribbon she needed for the edge","To know the table's weight","To know how many drawers it has"], a:0}],
+ vocab:[{w:"display", d:"an arrangement of items set out to be seen"},{w:"trim", d:"a decorative edge or border"}],
+ inference:{q:"Why might it matter that Charlotte calculates BOTH area and perimeter, not just one?", options:["They answer two different questions she needs solved","They are exactly the same thing","Area is not useful for tables"], a:0}},
+
+{title:"Chapter 12: The Gift Box", passage:"Charlotte decided to sell gift boxes filled with tiny bow charms. To know how many charms would fit, she calculated the volume of the box by multiplying its length, width, and height. She also sketched a small map with a coordinate grid to remember exactly where each vendor table would be set up at the fair.",
+ mc:[{q:"What is the main idea?", options:["Charlotte uses volume and coordinates to plan her gift boxes and fair map","Charlotte loses the gift boxes","Charlotte forgets about the fair"], a:0},
+     {q:"What three measurements does Charlotte multiply to find volume?", options:["Length, width, and height","Length and width only","Height and color"], a:0},
+     {q:"What did Charlotte use the coordinate grid for?", options:["To map out vendor tables","To calculate money","To measure ribbon"], a:0}],
+ vocab:[{w:"volume", d:"the amount of space inside a 3D object"},{w:"coordinate", d:"a pair of numbers that shows an exact location on a grid"}],
+ inference:{q:"Why would a coordinate grid be a smart tool for planning a fair layout?", options:["It gives an exact, organized way to mark locations","It has nothing to do with location","It only works for math homework"], a:0}},
+
+{title:"Chapter 13: Fair Day Rush", passage:"On the morning of the school fair, orders came in fast. A customer wanted 3 bows at $4 each, another wanted change from a $20 bill after a $13.50 purchase, and someone asked how much ribbon was left after using 3/4 of a roll. Charlotte took a breath, remembered her GUCC strategy — given, unknown, choose the operation, check — and solved each problem calmly, one at a time.",
+ mc:[{q:"What is the main idea?", options:["Charlotte stays calm and solves several problems using a clear strategy","Charlotte panics and closes her table","Charlotte forgets everything she learned"], a:0},
+     {q:"What strategy does Charlotte use to stay organized?", options:["GUCC (given, unknown, choose, check)","Guessing randomly","Asking a stranger for help"], a:0},
+     {q:"About how much change is owed from a $20 bill after a $13.50 purchase?", options:["$6.50","$7.50","$5.50"], a:0}],
+ vocab:[{w:"strategy", d:"a planned method for solving a problem"},{w:"calmly", d:"in a relaxed, steady way, without panic"}],
+ inference:{q:"Why does having a strategy like GUCC help Charlotte under pressure?", options:["It gives her clear steps to follow instead of feeling overwhelmed","It makes the math harder","It only works when there's no rush"], a:0}}
+];
+
+const FLASHCARDS = [
+ {cat:"Multiplication", f:"Product", b:"The answer to a multiplication problem."},
+ {cat:"Multiplication", f:"Factor", b:"A number being multiplied (in 6×7, both 6 and 7 are factors)."},
+ {cat:"Division", f:"Quotient", b:"The answer to a division problem."},
+ {cat:"Division", f:"Dividend", b:"The number being divided (the total)."},
+ {cat:"Division", f:"Divisor", b:"The number you divide by."},
+ {cat:"Division", f:"Remainder", b:"What's left over when a number doesn't divide evenly."},
+ {cat:"Fractions", f:"Numerator", b:"The top number of a fraction — how many parts you have."},
+ {cat:"Fractions", f:"Denominator", b:"The bottom number of a fraction — how many equal parts the whole is split into."},
+ {cat:"Fractions", f:"Equivalent Fractions", b:"Fractions that name the same amount, like 1/2 and 2/4."},
+ {cat:"Fractions", f:"Simplify", b:"To reduce a fraction to its smallest equal form."},
+ {cat:"Decimals", f:"Tenths place", b:"The first digit to the right of a decimal point."},
+ {cat:"Decimals", f:"Hundredths place", b:"The second digit to the right of a decimal point."},
+ {cat:"Algebra", f:"Variable", b:"A letter that stands for an unknown number."},
+ {cat:"Algebra", f:"Expression", b:"A math phrase with numbers/variables and operations, but no equal sign."},
+ {cat:"Algebra", f:"Equation", b:"A math sentence stating two things are equal, using an = sign."},
+ {cat:"Algebra", f:"Coefficient", b:"The number multiplied by a variable, like the 3 in 3x."},
+ {cat:"Geometry", f:"Perimeter", b:"The distance around the outside of a shape."},
+ {cat:"Geometry", f:"Area", b:"The amount of space inside a 2D shape."},
+ {cat:"Geometry", f:"Volume", b:"The amount of space inside a 3D shape."},
+ {cat:"Geometry", f:"Coordinate", b:"A pair of numbers (x, y) that names a point on a grid."},
+ {cat:"Reading", f:"Main Idea", b:"The most important point a passage is making."},
+ {cat:"Reading", f:"Supporting Detail", b:"A fact or example that backs up the main idea."},
+ {cat:"Reading", f:"Inference", b:"A smart guess based on clues in the text, not stated directly."},
+ {cat:"Reading", f:"Vocabulary", b:"Words and their meanings used within a passage."}
+];
+
+/* Final Challenge — Day 14 */
+const FINAL = [
+ {q:"8 × 9 =", a:"72"},{q:"7 × 6 =", a:"42"},{q:"12 × 4 =", a:"48"},
+ {q:"63 ÷ 7 =", a:"9"},{q:"144 ÷ 12 =", a:"12"},{q:"96 ÷ 8 =", a:"12"},
+ {q:"Simplify 8/12 (a/b)", a:"2/3"},{q:"1/3 + 1/6 =", a:"1/2"},{q:"5/6 − 1/3 =", a:"1/2"},
+ {q:"Which is bigger, 3/4 or 5/8? (type bigger fraction)", a:"3/4"},
+ {q:"$5.75 + $2.50 =", a:"8.25"},{q:"$20.00 − $13.40 =", a:"6.6"},{q:"Write 1/2 as a decimal", a:"0.5"},
+ {q:"Evaluate 4x + 1 when x = 5", a:"21"},{q:"x + 9 = 20, x = ?", a:"11"},{q:"6x = 54, x = ?", a:"9"},
+ {q:"Rectangle 8 by 5 — Area?", a:"40"},{q:"Rectangle 8 by 5 — Perimeter?", a:"26"},
+ {q:"Volume: length 3, width 3, height 4", a:"36"},
+ {q:"Charlotte sells 6 bows at $4.50 each. Total earned?", a:"27"}
+];
+
+/* ============================= STATE ============================= */
+const state = {
+  completed:{}, // day -> true
+  bows:0, stars:0, gems:0, trophies:0,
+  answers:{}, // per-day per-question boolean
+  reflections:{},
+  confidence:{},
+  finalScore:null,
+  certName:"Dayanna"
+};
+let currentView = "home";
+let flashIndex = 0, flashFilter="All", flashOrder=[];
+
+/* ============================= HELPERS ============================= */
+function norm(s){ return (s+"").trim().toLowerCase().replace(/\s+/g,"").replace(/[$%]/g,""); }
+function checkAnswer(given, correct){
+  const g = norm(given), c = norm(correct);
+  if(g === c) return true;
+  const gf = parseFloat(g), cf = parseFloat(c);
+  if(!isNaN(gf) && !isNaN(cf) && Math.abs(gf-cf) < 0.001) return true;
+  return false;
+}
+function levelFor(count){
+  if(count>=13) return "Blue Bow Scholar";
+  if(count>=10) return "Math Leader";
+  if(count>=7) return "Problem Solver";
+  if(count>=3) return "Explorer";
+  return "Beginner";
+}
+function totalCompleted(){ return Object.keys(state.completed).length; }
+function bowSvg(sz){ return '<svg class="bow" style="width:'+(sz||16)+'px;height:'+(sz||16)+'px" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M32 32c-6-10-20-14-26-8s2 20 12 16c-8 6-14 18-6 22s16-10 20-20c4 10 12 26 20 22s2-16-6-22c10 4 18-10 12-16s-20 2-26 8z" fill="#F4C6D6" stroke="#C9A24B" stroke-width="2"/><circle cx="32" cy="32" r="5" fill="#1B2A4A"/></svg>'; }
+
+/* ============================= RENDER: NAV ============================= */
+function renderNav(){
+  const nav = document.getElementById('sideNav');
+  let html = '';
+  html += navBtn('home','🏠 Home');
+  html += '<div class="grp-label">Multiplication</div>' + navBtn('day1','Day 1 · Tricks') + navBtn('day2','Day 2 · Fluency');
+  html += '<div class="grp-label">Division</div>' + navBtn('day3','Day 3 · Basics') + navBtn('day4','Day 4 · Long Div.');
+  html += '<div class="grp-label">Fractions</div>' + navBtn('day5','Day 5 · Equivalent') + navBtn('day6','Day 6 · Add/Sub') + navBtn('day7','Day 7 · Compare');
+  html += '<div class="grp-label">Decimals</div>' + navBtn('day8','Day 8 · Money');
+  html += '<div class="grp-label">Algebra</div>' + navBtn('day9','Day 9 · Variables') + navBtn('day10','Day 10 · Equations');
+  html += '<div class="grp-label">Geometry</div>' + navBtn('day11','Day 11 · Area') + navBtn('day12','Day 12 · Volume');
+  html += '<div class="grp-label">Review</div>' + navBtn('day13','Day 13 · Boss Battle') + navBtn('day14','Day 14 · Final!');
+  html += '<div class="grp-label">Extras</div>' + navBtn('flash','🗂️ Flashcards') + navBtn('cert','🏆 Certificate');
+  nav.innerHTML = html;
+  nav.querySelectorAll('.navbtn').forEach(b=> b.addEventListener('click', ()=> { currentView = b.dataset.view; render(); }));
+}
+function navBtn(view,label){
+  const dayMatch = view.match(/^day(\d+)$/);
+  let chk = '';
+  if(dayMatch && state.completed[dayMatch[1]]) chk = '<span class="chk">✅</span>';
+  const active = currentView===view ? ' active' : '';
+  return '<button class="navbtn'+active+'" data-view="'+view+'">'+label+chk+'</button>';
+}
+
+function renderTopStats(){
+  document.getElementById('topStats').innerHTML =
+    '<div class="stat-pill">'+bowSvg(14)+' '+state.bows+' Bows</div>'+
+    '<div class="stat-pill">⭐ '+state.stars+' Stars</div>'+
+    '<div class="stat-pill">💎 '+state.gems+' Gems</div>'+
+    '<div class="stat-pill">🏆 '+state.trophies+' Trophies</div>';
+}
+
+/* ============================= RENDER: HOME ============================= */
+function renderHome(){
+  const done = totalCompleted();
+  const pct = Math.round((done/14)*100);
+  const level = levelFor(done);
+  let html = '';
+  html += '<div class="home-hero">';
+  html += '<div class="eyebrow" style="color:#F4C6D6">Welcome back, Dayanna</div>';
+  html += '<h1>💙 Level Up Before 6th Grade</h1>';
+  html += '<p>15–30 minutes a day, 14 days, and you\'ll walk into 6th grade at Shue-Medill confident in multiplication, division, fractions, decimals, beginning algebra, geometry, and reading detective skills. Let\'s go!</p>';
+  html += '<div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" style="width:'+pct+'%"></div></div>';
+  html += '<div class="level-track"><span>Beginner</span><span>Explorer</span><span>Problem Solver</span><span>Math Leader</span><span>Blue Bow Scholar</span></div></div>';
+  html += '<div class="grid3" style="margin-top:18px;">';
+  html += '<div class="mini-stat"><div class="num">'+done+'/14</div><div class="lab">Days Done</div></div>';
+  html += '<div class="mini-stat"><div class="num">'+pct+'%</div><div class="lab">Complete</div></div>';
+  html += '<div class="mini-stat"><div class="num">'+level+'</div><div class="lab">Current Level</div></div>';
+  html += '</div></div>';
+
+  html += '<div class="card"><div class="eyebrow">How this workbook works</div><h2>Your 15–30 Minute Daily Routine</h2>';
+  html += '<div class="notes-box">1. Watch the short video 🎥 &nbsp; 2. Read the guided notes 📝 &nbsp; 3. Solve 4 practice problems ✏️ &nbsp; 4. Try the challenge problem ⭐ &nbsp; 5. Read a Charlotte\'s Bow Boutique chapter 📖 &nbsp; 6. Take a Brain Break 🧠 &nbsp; 7. Rate your confidence 💙 &nbsp; 8. Mark the day complete!</div>';
+  html += '<div class="notes-box" style="border-left-color:var(--gold)"><b>The 80/20 rule:</b> these 14 days focus on the small set of skills — multiplication & division fluency, fraction sense, decimals, one-step algebra, and area/volume — that show up in the vast majority of 6th grade math problems. Master these first and 6th grade will feel so much easier!</div>';
+  html += '<button class="complete-btn" onclick="currentView=\'day1\';render()">Start Day 1 →</button>';
+  html += '</div>';
+
+  html += '<div class="card"><div class="eyebrow">Delaware-aligned</div><h2>Standards This Workbook Covers</h2>';
+  html += '<p style="line-height:1.6; font-size:14.5px;">Delaware follows the Common Core-based Delaware Content Standards for math. This workbook targets the core Grade 6 focus areas Dayanna will see at Shue-Medill Middle School: multiplying &amp; dividing fluently, working with fractions and decimals, writing and solving expressions/equations, and finding area, perimeter, and volume.</p></div>';
+
+  document.getElementById('content').innerHTML = html;
+}
+
+/* ============================= RENDER: DAY ============================= */
+function renderDay(n){
+  const d = DAYS[n-1];
+  const r = READING[n-1];
+  const isDone = !!state.completed[n];
+  let html = '<div class="card">';
+  html += '<div class="eyebrow">'+d.icon+' '+d.module+' &nbsp;·&nbsp; Day '+d.n+' of 14</div>';
+  html += '<h2>'+d.title+'</h2>';
+  html += '<div class="pill-row"><span class="badge">⏱ 15–30 min</span>'+(isDone?'<span class="badge" style="background:var(--mint);border-color:#7CC79E;">✅ Completed</span>':'')+'</div>';
+  html += '<a class="video-btn" href="'+d.video.url+'" target="_blank" rel="noopener">🎥 Watch: '+d.video.label+'</a>';
+  html += '<div class="notes-box"><b>Guided Notes:</b> '+d.notes+'</div>';
+
+  html += '<h3 style="color:var(--navy); margin-top:20px;">✏️ Practice Problems</h3><ul class="qlist">';
+  d.practice.forEach((p,i)=>{
+    html += '<li class="qitem"><div class="qtext">'+(i+1)+'. '+p.q+'</div>';
+    html += '<input type="text" id="d'+n+'q'+i+'" placeholder="answer"> <button class="check-btn" onclick="gradePractice('+n+','+i+')">Check</button>';
+    html += '<div class="fb" id="fb'+n+'q'+i+'"></div></li>';
+  });
+  html += '</ul>';
+
+  html += '<div class="challenge-box"><div class="qtext">⭐ Challenge: '+d.challenge.q+'</div>';
+  html += '<input type="text" id="d'+n+'chal" placeholder="answer"> <button class="check-btn" onclick="gradeChallenge('+n+')">Check</button>';
+  html += '<div class="fb" id="fbchal'+n+'"></div></div>';
+
+  html += '<div class="gamebreak">🧠 <div>'+d.game+'</div></div>';
+  html += '</div>';
+
+  // Reading card
+  html += '<div class="card reading-card">';
+  html += '<div class="story-title">📖 Reading Detective — Charlotte\'s Bow Boutique</div>';
+  html += '<h2 style="font-size:19px;color:#B15A7E;">'+r.title+'</h2>';
+  html += '<div class="highlight-key"><span><span class="dot" style="background:#7EA6E0"></span>Main Idea</span><span><span class="dot" style="background:#E8CB63"></span>Supporting Details</span><span><span class="dot" style="background:#F0A6C8"></span>Vocabulary</span><span><span class="dot" style="background:#7FC79E"></span>Inference</span></div>';
+  html += '<div class="passage">'+r.passage+'</div>';
+  html += '<h3 style="color:var(--navy); font-size:15px; margin-top:16px;">Comprehension Check</h3>';
+  r.mc.forEach((q,i)=>{
+    html += '<div class="qitem"><div class="qtext">'+(i+1)+'. '+q.q+'</div><div class="mc-row">';
+    q.options.forEach((opt,oi)=>{
+      html += '<button class="mc-btn" onclick="gradeMC(this,'+n+','+i+','+oi+','+q.a+')">'+opt+'</button>';
+    });
+    html += '</div></div>';
+  });
+  html += '<div class="vocab-row">';
+  r.vocab.forEach(v=> html += '<div class="vocab-chip"><b>'+v.w+':</b> '+v.d+'</div>');
+  html += '</div>';
+  html += '<div class="qitem" style="margin-top:12px; background:#F5FBF7;"><div class="qtext">💡 Inference: '+r.inference.q+'</div><div class="mc-row">';
+  r.inference.options.forEach((opt,oi)=> html += '<button class="mc-btn" onclick="gradeMC(this,'+n+',\'inf\','+oi+','+r.inference.a+')">'+opt+'</button>');
+  html += '</div></div>';
+  html += '</div>';
+
+  // Confidence + reflection
+  html += '<div class="card">';
+  html += '<h3 style="color:var(--navy); margin-top:0;">💙 Confidence Check</h3>';
+  html += '<p style="font-size:13.5px; margin:2px 0 4px;">How confident do you feel about today\'s math skill?</p>';
+  html += '<div class="conf-row">';
+  for(let i=1;i<=5;i++){
+    const sel = state.confidence[n]===i ? ' sel' : '';
+    html += '<button class="conf-btn'+sel+'" onclick="setConfidence('+n+','+i+')">'+i+'</button>';
+  }
+  html += '</div>';
+  html += '<h3 style="color:var(--navy);">🏆 "I Can Do This!" Reflection</h3>';
+  html += '<textarea class="reflect" id="reflect'+n+'" placeholder="Write one sentence about what you learned or a mistake that helped you grow...">'+(state.reflections[n]||'')+'</textarea>';
+  html += '<br><button class="complete-btn'+(isDone?' done':'')+'" onclick="completeDay('+n+')">'+(isDone?'✅ Day '+n+' Complete — Nice work!':'Mark Day '+n+' Complete')+'</button>';
+  html += '</div>';
+
+  document.getElementById('content').innerHTML = html;
+}
+
+function gradePractice(n,i){
+  const d = DAYS[n-1];
+  const val = document.getElementById('d'+n+'q'+i).value;
+  const fb = document.getElementById('fb'+n+'q'+i);
+  const ok = checkAnswer(val, d.practice[i].a);
+  fb.className = 'fb ' + (ok?'ok':'no');
+  fb.textContent = ok ? '✔ Correct! +1 star' : '✘ Try again — check your work.';
+  if(ok){
+    const key = 'p'+n+'q'+i;
+    if(!state.answers[key]){ state.answers[key]=true; state.stars++; renderTopStats(); }
+  }
+}
+function gradeChallenge(n){
+  const d = DAYS[n-1];
+  const val = document.getElementById('d'+n+'chal').value;
+  const fb = document.getElementById('fbchal'+n);
+  const ok = checkAnswer(val, d.challenge.a);
+  fb.className = 'fb ' + (ok?'ok':'no');
+  fb.textContent = ok ? '🌟 Challenge solved! +1 gem' : '✘ Not quite — try again!';
+  if(ok){
+    const key = 'c'+n;
+    if(!state.answers[key]){ state.answers[key]=true; state.gems++; renderTopStats(); }
+  }
+}
+function gradeMC(btn,n,qi,oi,correctIndex){
+  const row = btn.parentElement;
+  row.querySelectorAll('.mc-btn').forEach(b=>b.classList.remove('correct','wrong'));
+  if(oi===correctIndex){ btn.classList.add('correct'); }
+  else { btn.classList.add('wrong'); row.children[correctIndex] && row.children[correctIndex].classList.add('correct'); }
+  const key = 'r'+n+'q'+qi;
+  if(oi===correctIndex && !state.answers[key]){ state.answers[key]=true; state.stars++; renderTopStats(); }
+}
+function setConfidence(n,i){ state.confidence[n]=i; renderDay(n); }
+function completeDay(n){
+  const txt = document.getElementById('reflect'+n);
+  state.reflections[n] = txt ? txt.value : '';
+  if(!state.completed[n]){
+    state.completed[n] = true;
+    state.bows++;
+    if(n%3===0) state.trophies++;
+    renderTopStats(); renderNav();
+  }
+  renderDay(n);
+}
+
+/* ============================= RENDER: FLASHCARDS ============================= */
+function buildFlashOrder(){
+  flashOrder = FLASHCARDS.map((c,i)=>i).filter(i=> flashFilter==='All' || FLASHCARDS[i].cat===flashFilter);
+  flashIndex = 0;
+}
+function renderFlash(){
+  if(flashOrder.length===0) buildFlashOrder();
+  const cats = ['All', ...new Set(FLASHCARDS.map(c=>c.cat))];
+  const idx = flashOrder[flashIndex];
+  const card = FLASHCARDS[idx];
+  let html = '<div class="card"><div class="eyebrow">🗂️ Digital Flashcards</div><h2>Spaced-Repetition Vocabulary Deck</h2>';
+  html += '<p style="font-size:13.5px;">Tap the card to flip it. Try to say the definition out loud BEFORE you flip — that\'s real retrieval practice! Review this deck daily for best retention.</p>';
+  html += '<div class="flash-stage">';
+  html += '<select onchange="flashFilter=this.value; buildFlashOrder(); renderFlash();">' + cats.map(c=>'<option '+(c===flashFilter?'selected':'')+'>'+c+'</option>').join('') + '</select>';
+  html += '<div class="flashcard" id="flashcardEl" onclick="this.classList.toggle(\'flipped\')">';
+  html += '<div class="inner"><div class="face front">'+card.f+'</div><div class="face back">'+card.b+'</div></div></div>';
+  html += '<div class="flash-controls">';
+  html += '<button onclick="flashPrev()">← Prev</button>';
+  html += '<span style="font-weight:600; color:var(--navy);">'+(flashIndex+1)+' / '+flashOrder.length+' &nbsp;('+card.cat+')</span>';
+  html += '<button onclick="flashNext()">Next →</button>';
+  html += '</div></div></div>';
+  document.getElementById('content').innerHTML = html;
+}
+function flashNext(){ flashIndex = (flashIndex+1) % flashOrder.length; renderFlash(); }
+function flashPrev(){ flashIndex = (flashIndex-1+flashOrder.length) % flashOrder.length; renderFlash(); }
+
+/* ============================= RENDER: DAY 14 FINAL ============================= */
+function renderDay14(){
+  const d = DAYS[12]; // reuse day13 slot? Actually day14 special final challenge
+  let html = '<div class="card">';
+  html += '<div class="eyebrow">🏆 Final Challenge</div><h2>Day 14 · Level-Up Review</h2>';
+  html += '<p style="font-size:14.5px;">You made it! Answer all 20 mixed questions below, then click "Grade My Challenge" to see your Readiness Score and unlock your certificate.</p>';
+  html += '<ul class="qlist">';
+  FINAL.forEach((q,i)=>{
+    html += '<li class="qitem"><div class="qtext">'+(i+1)+'. '+q.q+'</div><input type="text" id="finalq'+i+'" placeholder="answer"></li>';
+  });
+  html += '</ul>';
+  html += '<button class="complete-btn" onclick="gradeFinal()">Grade My Challenge</button>';
+  html += '<div id="finalResult"></div>';
+  html += '</div>';
+  document.getElementById('content').innerHTML = html;
+}
+function gradeFinal(){
+  let correct = 0;
+  FINAL.forEach((q,i)=>{
+    const val = document.getElementById('finalq'+i).value;
+    if(checkAnswer(val,q.a)) correct++;
+  });
+  const pct = Math.round((correct/FINAL.length)*100);
+  state.finalScore = pct;
+  state.trophies += 1;
+  if(!state.completed[14]){ state.completed[14]=true; state.bows++; renderTopStats(); renderNav(); }
+  let msg, rec;
+  if(pct>=85){ msg="🏆 Blue Bow Scholar — Outstanding!"; rec="You're ready for 6th grade math at Shue-Medill! Keep your skills sharp with the flashcard deck once a week."; }
+  else if(pct>=70){ msg="⭐ Math Leader — Great job!"; rec="Review the days tied to any missed questions once more, then you'll be fully ready."; }
+  else if(pct>=50){ msg="💎 Problem Solver — Solid progress!"; rec="Revisit Days 5–10 (fractions, decimals, algebra) for a few extra minutes this week."; }
+  else { msg="🎀 Explorer — Keep leveling up!"; rec="Repeat Days 1–4 and 9–10 to build a stronger foundation, then retake this challenge."; }
+  document.getElementById('finalResult').innerHTML =
+    '<div class="notes-box" style="margin-top:16px;"><h3 style="margin-top:0;color:var(--navy)">Score: '+correct+'/'+FINAL.length+' ('+pct+'%)</h3><p><b>'+msg+'</b></p><p>'+rec+'</p><button class="complete-btn" onclick="currentView=\'cert\';render()">Go to My Certificate →</button></div>';
+}
+
+/* ============================= RENDER: CERTIFICATE ============================= */
+function renderCert(){
+  const done = totalCompleted();
+  const level = levelFor(done);
+  let html = '<div class="card no-print" style="text-align:center;">';
+  html += '<div class="eyebrow">🏆 Certificate</div><h2>You Did It!</h2>';
+  html += '<p>Type your name below, then print or screenshot your certificate to keep forever.</p>';
+  html += '<input class="cert-input" id="certNameInput" placeholder="Type your name here" value="'+state.certName+'" oninput="state.certName=this.value; renderCertBody();">';
+  html += '<br><button class="print-btn" onclick="window.print()">🖨️ Print Certificate</button>';
+  html += '</div>';
+  html += '<div id="certBody"></div>';
+  document.getElementById('content').innerHTML = html;
+  renderCertBody();
+}
+function renderCertBody(){
+  const done = totalCompleted();
+  const level = levelFor(done);
+  const score = state.finalScore!==null ? state.finalScore+'%' : 'Not yet taken';
+  let html = '<div class="cert-wrap">';
+  html += '<div style="font-size:13px;letter-spacing:.2em;color:var(--gold);font-weight:700;">BLUE BOW ACADEMY</div>';
+  html += '<h1>Certificate of Achievement</h1>';
+  html += '<p style="font-size:14px;color:#556;">This certifies that</p>';
+  html += '<div class="cert-name">'+(state.certName || 'Your Name Here')+'</div>';
+  html += '<p style="font-size:14.5px; max-width:520px; margin:10px auto; line-height:1.6;">has completed the <b>14-Day Pre-Algebra Level-Up</b>, building confidence in multiplication, division, fractions, decimals, beginning algebra, geometry, and reading comprehension.</p>';
+  html += '<div class="grid3" style="max-width:500px;margin:18px auto 0;">';
+  html += '<div class="mini-stat"><div class="num">'+done+'/14</div><div class="lab">Days Completed</div></div>';
+  html += '<div class="mini-stat"><div class="num">'+level+'</div><div class="lab">Final Level</div></div>';
+  html += '<div class="mini-stat"><div class="num">'+score+'</div><div class="lab">Readiness Score</div></div>';
+  html += '</div>';
+  html += '<p style="margin-top:26px; font-size:12.5px; color:#8892a8;">Blue Bow Academy · Level Up Before 6th Grade · Shue-Medill Middle School · '+new Date().getFullYear()+'</p>';
+  html += '</div>';
+  document.getElementById('certBody').innerHTML = html;
+}
+
+/* ============================= MASTER RENDER ============================= */
+function render(){
+  renderTopStats();
+  renderNav();
+  if(currentView==='home') renderHome();
+  else if(currentView==='flash') renderFlash();
+  else if(currentView==='cert') renderCert();
+  else if(currentView==='day14') renderDay14();
+  else {
+    const m = currentView.match(/^day(\d+)$/);
+    if(m) renderDay(parseInt(m[1]));
+    else renderHome();
+  }
+  window.scrollTo(0,0);
+}
+render();
+</script>
+</body>
+</html>
