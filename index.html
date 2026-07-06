@@ -29,86 +29,55 @@
     min-height:100vh;
   }
   h1,h2,h3,.brand{font-family:'Playfair Display',serif;}
-
-  /* ===== Bow icon ===== */
   .bow{display:inline-block; width:1em; height:1em; vertical-align:-0.12em;}
-
-  /* ===== Top bar ===== */
   .topbar{
     background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
-    color:var(--white);
-    padding:18px 22px;
+    color:var(--white); padding:18px 22px;
     display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
-    border-bottom:6px solid var(--gold);
-    position:relative;
+    border-bottom:6px solid var(--gold); position:relative;
   }
   .topbar::after{
-    content:"";
-    position:absolute; left:0; right:0; bottom:-3px; height:3px;
+    content:""; position:absolute; left:0; right:0; bottom:-3px; height:3px;
     background: repeating-linear-gradient(90deg, var(--blush) 0 14px, var(--sky) 14px 28px);
   }
   .brand{font-size:26px; font-weight:700; letter-spacing:.3px; display:flex; align-items:center; gap:10px;}
   .brand small{display:block; font-family:'Poppins',sans-serif; font-weight:500; font-size:12.5px; color:var(--sky); letter-spacing:.12em; text-transform:uppercase;}
   .stat-row{display:flex; gap:10px; flex-wrap:wrap;}
   .stat-pill{
-    background:rgba(255,255,255,0.08);
-    border:1px solid rgba(255,255,255,0.25);
-    border-radius:999px;
-    padding:7px 14px;
-    font-size:13.5px; font-weight:600;
+    background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.25);
+    border-radius:999px; padding:7px 14px; font-size:13.5px; font-weight:600;
     display:flex; align-items:center; gap:6px;
   }
-
-  /* ===== Layout ===== */
   .shell{display:flex; max-width:1200px; margin:0 auto; min-height:80vh;}
-  nav.side{
-    width:220px; flex:none;
-    background:var(--white);
-    border-right:2px dashed var(--sky);
-    padding:18px 12px 30px;
-  }
+  nav.side{ width:220px; flex:none; background:var(--white); border-right:2px dashed var(--sky); padding:18px 12px 30px; }
   nav.side .grp-label{font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--gold); font-weight:700; margin:16px 6px 6px;}
   .navbtn{
-    display:flex; align-items:center; gap:8px;
-    width:100%; text-align:left; border:none; background:transparent;
-    padding:9px 10px; border-radius:12px; font-family:'Poppins',sans-serif;
-    font-size:13.6px; font-weight:600; color:var(--navy); cursor:pointer; margin-bottom:3px;
-    transition:background .15s;
+    display:flex; align-items:center; gap:8px; width:100%; text-align:left; border:none; background:transparent;
+    padding:9px 10px; border-radius:12px; font-family:'Poppins',sans-serif; font-size:13.6px; font-weight:600;
+    color:var(--navy); cursor:pointer; margin-bottom:3px; transition:background .15s;
   }
   .navbtn:hover{background:var(--sky-pale);}
   .navbtn.active{background:var(--navy); color:var(--white);}
   .navbtn .chk{margin-left:auto; font-size:13px;}
   main{flex:1; padding:26px 30px 60px; min-width:0;}
-
-  /* ===== Cards ===== */
   .card{
-    background:var(--white);
-    border-radius:20px;
-    box-shadow:var(--shadow);
-    border:1px solid #E7EEF6;
-    padding:24px 26px;
-    margin-bottom:20px;
-    position:relative;
-    overflow:hidden;
+    background:var(--white); border-radius:20px; box-shadow:var(--shadow); border:1px solid #E7EEF6;
+    padding:24px 26px; margin-bottom:20px; position:relative; overflow:hidden;
   }
   .card::before{
-    content:"";
-    position:absolute; top:0; left:0; right:0; height:8px;
+    content:""; position:absolute; top:0; left:0; right:0; height:8px;
     background: repeating-linear-gradient(90deg, var(--navy) 0 18px, var(--gold) 18px 22px);
   }
   .card h2{margin:6px 0 4px; color:var(--navy); font-size:23px;}
   .eyebrow{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:700;}
   .badge{
-    display:inline-flex; align-items:center; gap:5px;
-    background:var(--sky-pale); color:var(--navy); border:1px solid var(--sky);
-    padding:4px 11px; border-radius:999px; font-size:12.5px; font-weight:700;
+    display:inline-flex; align-items:center; gap:5px; background:var(--sky-pale); color:var(--navy);
+    border:1px solid var(--sky); padding:4px 11px; border-radius:999px; font-size:12.5px; font-weight:700;
   }
   .pill-row{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0;}
-
   .home-hero{
-    background:linear-gradient(135deg, var(--navy) 0%, #2b3f6b 100%);
-    color:var(--white); border-radius:22px; padding:30px; margin-bottom:22px;
-    box-shadow:var(--shadow); position:relative; overflow:hidden;
+    background:linear-gradient(135deg, var(--navy) 0%, #2b3f6b 100%); color:var(--white); border-radius:22px;
+    padding:30px; margin-bottom:22px; box-shadow:var(--shadow); position:relative; overflow:hidden;
   }
   .home-hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle, rgba(201,162,75,.35), transparent 70%);}
   .home-hero h1{margin:0 0 6px; font-size:32px;}
@@ -117,109 +86,98 @@
   .progress-bar{background:rgba(255,255,255,0.18); border-radius:999px; height:16px; overflow:hidden; border:1px solid rgba(255,255,255,.3);}
   .progress-fill{background:linear-gradient(90deg, var(--gold), var(--blush)); height:100%; width:0%; transition:width .4s;}
   .level-track{display:flex; justify-content:space-between; margin-top:10px; font-size:11.5px; color:#BFD3EE; font-weight:600;}
-
   .grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-top:14px;}
   .mini-stat{background:var(--sky-pale); border-radius:14px; padding:14px; text-align:center; border:1px solid var(--sky);}
   .mini-stat .num{font-family:'Playfair Display',serif; font-size:26px; color:var(--navy); font-weight:700;}
   .mini-stat .lab{font-size:11.5px; color:var(--ink); font-weight:600; text-transform:uppercase; letter-spacing:.06em;}
-
   .video-btn{
-    display:inline-flex; align-items:center; gap:8px;
-    background:var(--navy); color:var(--white); text-decoration:none;
-    padding:10px 16px; border-radius:12px; font-weight:600; font-size:14px;
-    box-shadow:0 4px 10px rgba(27,42,74,.25);
+    display:inline-flex; align-items:center; gap:8px; background:var(--navy); color:var(--white); text-decoration:none;
+    padding:10px 16px; border-radius:12px; font-weight:600; font-size:14px; box-shadow:0 4px 10px rgba(27,42,74,.25);
   }
   .video-btn:hover{background:#0f1a33;}
-
-  .notes-box{background:var(--sky-pale); border-left:5px solid var(--navy); border-radius:10px; padding:14px 16px; margin:14px 0; line-height:1.6; font-size:14.5px;}
-
-  .qlist{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:12px;}
-  .qitem{background:#FBFCFE; border:1.5px solid #E4ECF6; border-radius:14px; padding:13px 15px;}
+  .recap-box{background:var(--sky-pale); border-left:5px solid var(--navy); border-radius:12px; padding:16px 18px; margin:14px 0;}
+  .recap-box h4{margin:0 0 6px; color:var(--navy); font-size:14px; text-transform:uppercase; letter-spacing:.06em;}
+  .recap-summary{font-size:14.5px; line-height:1.6; margin-bottom:10px;}
+  .fact-list, .tip-list{margin:0 0 10px; padding-left:20px; font-size:14px; line-height:1.65;}
+  .takeaway-line{
+    background:var(--white); border:1.5px dashed var(--gold); border-radius:10px; padding:10px 12px;
+    font-size:13.8px; font-weight:600; color:var(--navy-deep);
+  }
+  .qlist{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:14px;}
+  .qitem{background:#FBFCFE; border:1.5px solid #E4ECF6; border-radius:14px; padding:14px 16px;}
   .qitem .qtext{font-weight:600; margin-bottom:8px; font-size:14.5px;}
-  .qitem input[type=text]{
-    border:2px solid var(--sky); border-radius:9px; padding:7px 10px; font-size:14px; width:120px; font-family:'Poppins';
-  }
+  .qitem input[type=text]{border:2px solid var(--sky); border-radius:9px; padding:7px 10px; font-size:14px; width:130px; font-family:'Poppins';}
   .qitem input[type=text]:focus{outline:2px solid var(--navy);}
-  .mc-row{display:flex; gap:8px; flex-wrap:wrap;}
-  .mc-btn{
-    border:2px solid var(--sky); background:var(--white); border-radius:10px; padding:7px 13px;
-    font-weight:600; font-size:13.5px; cursor:pointer; font-family:'Poppins';
-  }
-  .mc-btn.correct{background:var(--mint); border-color:#7CC79E;}
-  .mc-btn.wrong{background:#FBD6D6; border-color:#E58A8A;}
-  .check-btn{
-    margin-left:8px; background:var(--gold); border:none; color:var(--navy-deep); font-weight:700;
-    padding:7px 14px; border-radius:9px; cursor:pointer; font-size:13px;
-  }
+  .check-btn{margin-left:8px; background:var(--gold); border:none; color:var(--navy-deep); font-weight:700; padding:7px 14px; border-radius:9px; cursor:pointer; font-size:13px;}
+  .hint-btn{margin-left:8px; background:var(--white); border:2px solid var(--sky); color:var(--navy); font-weight:700; padding:6px 12px; border-radius:9px; cursor:pointer; font-size:12.5px;}
+  .skip-btn{margin-left:8px; background:#E9E4F5; border:2px solid #B9A6DE; color:#4A3D6B; font-weight:700; padding:6px 12px; border-radius:9px; cursor:pointer; font-size:12.5px;}
   .fb{font-size:13px; font-weight:700; margin-top:6px; min-height:16px;}
   .fb.ok{color:#2E8B57;}
   .fb.no{color:#C0392B;}
-
-  .challenge-box{
-    background:linear-gradient(135deg, var(--gold), #E7CE8F); border-radius:14px; padding:14px 16px; margin-top:16px;
-    border:2px dashed var(--navy);
+  .attempt-note{font-size:11.5px; color:#8892a8; margin-top:4px;}
+  .hint-box{background:#FFF6E5; border:1.5px dashed var(--gold); border-radius:10px; padding:9px 12px; margin-top:8px; font-size:13px;}
+  .solution-box{background:#EAF7EF; border-left:5px solid #2E8B57; border-radius:10px; padding:12px 14px; margin-top:10px; font-size:13.8px; line-height:1.6;}
+  .solution-box b{color:#1E5E3E;}
+  .recheck-box{margin-top:10px; background:#F5F8FF; border:1.5px solid var(--sky); border-radius:10px; padding:10px 12px;}
+  .harder-box{
+    margin-top:12px; background:linear-gradient(135deg,#EFE3FF,#FBE9F5); border:2px dashed #B282D8;
+    border-radius:12px; padding:12px 14px;
   }
+  .harder-box .qtext{color:#5B3B8C;}
+  .challenge-box{background:linear-gradient(135deg, var(--gold), #E7CE8F); border-radius:14px; padding:14px 16px; margin-top:16px; border:2px dashed var(--navy);}
   .challenge-box .qtext{color:var(--navy-deep);}
-
   .reading-card{background:#FFF7FA; border:1.5px solid var(--blush); border-radius:16px; padding:18px 20px; margin-top:8px;}
   .story-title{color:#B15A7E; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.08em; margin-bottom:6px;}
   .passage{font-size:14.8px; line-height:1.7; background:var(--white); border-radius:10px; padding:14px; border:1px solid #F1D6E1;}
   .highlight-key{display:flex; gap:14px; flex-wrap:wrap; font-size:12px; margin:10px 0; font-weight:600;}
   .dot{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:4px;}
+  .mc-row{display:flex; gap:8px; flex-wrap:wrap;}
+  .mc-btn{border:2px solid var(--sky); background:var(--white); border-radius:10px; padding:7px 13px; font-weight:600; font-size:13.5px; cursor:pointer; font-family:'Poppins';}
+  .mc-btn.correct{background:var(--mint); border-color:#7CC79E;}
+  .mc-btn.wrong{background:#FBD6D6; border-color:#E58A8A;}
   .vocab-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;}
   .vocab-chip{background:var(--mint); border:1px solid #9ED4B5; border-radius:10px; padding:8px 12px; font-size:13px; max-width:230px;}
   .vocab-chip b{color:#1E5E3E;}
-
-  textarea.reflect{
-    width:100%; min-height:56px; border:2px solid var(--sky); border-radius:10px; padding:10px; font-family:'Poppins'; font-size:13.5px; resize:vertical;
-  }
+  textarea.reflect{width:100%; min-height:56px; border:2px solid var(--sky); border-radius:10px; padding:10px; font-family:'Poppins'; font-size:13.5px; resize:vertical;}
   .conf-row{display:flex; gap:6px; margin-top:6px;}
   .conf-btn{width:38px; height:38px; border-radius:50%; border:2px solid var(--sky); background:var(--white); cursor:pointer; font-size:16px;}
   .conf-btn.sel{background:var(--gold); border-color:var(--navy);}
-
-  .gamebreak{background:var(--sky-pale); border-radius:12px; padding:12px 14px; font-size:13.7px; margin-top:14px; display:flex; gap:10px; align-items:flex-start;}
-
-  .complete-btn{
-    margin-top:18px; background:var(--navy); color:var(--white); border:none; padding:11px 22px;
-    border-radius:999px; font-weight:700; cursor:pointer; font-size:14.5px; box-shadow:0 6px 14px rgba(27,42,74,.3);
-  }
+  .gamebreak{background:var(--sky-pale); border-radius:12px; padding:14px 16px; margin-top:14px;}
+  .gamebreak .gtext{display:flex; gap:10px; align-items:flex-start; font-size:13.7px; margin-bottom:10px;}
+  .timer-box{background:var(--white); border:2px solid var(--sky); border-radius:14px; padding:14px 16px; text-align:center;}
+  .timer-display{font-family:'Playfair Display',serif; font-size:38px; font-weight:700; color:var(--navy); letter-spacing:.05em; margin-bottom:8px;}
+  .timer-btns{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:10px;}
+  .timer-btns button{border:none; border-radius:999px; padding:8px 16px; font-weight:700; cursor:pointer; font-size:13px;}
+  .tbtn-start{background:#2E8B57; color:white;}
+  .tbtn-pause{background:var(--gold); color:var(--navy-deep);}
+  .tbtn-reset{background:#E58A8A; color:white;}
+  .log-row{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:6px;}
+  .log-row input{border:2px solid var(--sky); border-radius:9px; padding:7px 10px; font-size:13px; font-family:'Poppins'; flex:1; min-width:140px; max-width:220px;}
+  .log-row button{background:var(--navy); color:white; border:none; border-radius:9px; padding:7px 14px; font-weight:600; cursor:pointer; font-size:13px;}
+  .log-list{list-style:none; padding:0; margin:10px 0 0; font-size:12.5px; color:var(--ink); text-align:left;}
+  .log-list li{background:var(--sky-pale); border-radius:8px; padding:6px 10px; margin-bottom:5px;}
+  .complete-btn{margin-top:18px; background:var(--navy); color:var(--white); border:none; padding:11px 22px; border-radius:999px; font-weight:700; cursor:pointer; font-size:14.5px; box-shadow:0 6px 14px rgba(27,42,74,.3);}
   .complete-btn.done{background:#2E8B57;}
-
-  /* Flashcards */
   .flash-stage{display:flex; flex-direction:column; align-items:center; gap:16px; padding:10px 0 20px;}
-  .flashcard{
-    width:300px; height:190px; perspective:1200px; cursor:pointer;
-  }
+  .flashcard{width:300px; height:190px; perspective:1200px; cursor:pointer;}
   .flashcard .inner{position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d;}
   .flashcard.flipped .inner{transform:rotateY(180deg);}
-  .face{
-    position:absolute; inset:0; border-radius:18px; display:flex; align-items:center; justify-content:center;
-    text-align:center; padding:18px; backface-visibility:hidden; box-shadow:var(--shadow); font-weight:700;
-  }
+  .face{position:absolute; inset:0; border-radius:18px; display:flex; align-items:center; justify-content:center; text-align:center; padding:18px; backface-visibility:hidden; box-shadow:var(--shadow); font-weight:700;}
   .face.front{background:linear-gradient(135deg, var(--navy), #2c4172); color:var(--white); font-size:20px;}
   .face.back{background:linear-gradient(135deg, var(--blush), #fbdfe8); color:var(--navy-deep); transform:rotateY(180deg); font-size:14.5px; line-height:1.5;}
   .flash-controls{display:flex; gap:10px; align-items:center;}
   .flash-controls button{background:var(--navy); color:white; border:none; border-radius:999px; padding:9px 16px; font-weight:600; cursor:pointer;}
   .flash-controls select{padding:8px 12px; border-radius:10px; border:2px solid var(--sky); font-family:'Poppins'; font-weight:600;}
-
-  /* Certificate */
   .cert-wrap{background:var(--white); border:10px double var(--gold); border-radius:6px; padding:40px; text-align:center; max-width:760px; margin:0 auto;}
   .cert-wrap h1{color:var(--navy); font-size:34px; margin-bottom:6px;}
   .cert-name{font-family:'Playfair Display',serif; font-style:italic; font-size:30px; color:#B15A7E; border-bottom:2px solid var(--sky); display:inline-block; padding:4px 30px; margin:14px 0;}
   .cert-input{font-family:'Playfair Display',serif; font-style:italic; font-size:22px; text-align:center; border:none; border-bottom:2px dashed var(--sky); padding:6px; width:340px; margin:10px 0;}
   .print-btn{background:var(--gold); border:none; padding:10px 20px; border-radius:999px; font-weight:700; cursor:pointer; margin-top:14px;}
-
-  @media print{
-    .topbar, nav.side, .no-print{display:none !important;}
-    main{padding:0;}
-  }
+  .review-item{background:#FFF3F3; border-left:4px solid #E58A8A; border-radius:8px; padding:8px 12px; margin-bottom:6px; font-size:13.5px;}
+  @media print{ .topbar, nav.side, .no-print{display:none !important;} main{padding:0;} }
   @media(max-width:760px){
     .shell{flex-direction:column;}
-    nav.side{
-      width:100%; display:flex; overflow-x:auto; -webkit-overflow-scrolling:touch;
-      border-right:none; border-bottom:2px dashed var(--sky); white-space:nowrap;
-      padding:10px 8px; gap:4px; position:sticky; top:0; z-index:20; background:var(--white);
-    }
+    nav.side{ width:100%; display:flex; overflow-x:auto; -webkit-overflow-scrolling:touch; border-right:none; border-bottom:2px dashed var(--sky); white-space:nowrap; padding:10px 8px; gap:4px; position:sticky; top:0; z-index:20; background:var(--white); }
     nav.side .grp-label{display:none;}
     .navbtn{flex:none; padding:10px 12px;}
     main{padding:16px 14px 50px;}
@@ -234,7 +192,7 @@
     .home-hero p{font-size:14px;}
     .video-btn{width:100%; justify-content:center; text-align:center;}
     .qitem input[type=text]{width:100%; max-width:160px; min-height:40px; font-size:16px;}
-    .check-btn{margin-left:0; margin-top:8px; display:inline-block;}
+    .check-btn, .hint-btn, .skip-btn{margin-left:0; margin-top:8px; display:inline-block;}
     .mc-btn{font-size:13px; padding:9px 12px; min-height:40px;}
     .conf-btn{width:42px; height:42px;}
     .flashcard{width:min(300px, 88vw); height:180px;}
@@ -243,6 +201,8 @@
     .cert-wrap h1{font-size:26px;}
     .cert-name{font-size:24px; padding:4px 14px;}
     .flash-controls{flex-wrap:wrap; justify-content:center;}
+    .timer-display{font-size:32px;}
+    .log-row input{max-width:100%;}
   }
   @media(max-width:400px){
     .brand{font-size:17px;}
@@ -275,161 +235,226 @@
 const DAYS = [
 {n:1, module:"Multiplication Mastery", icon:"✖️", title:"Speed Tricks & Patterns",
  video:{label:"Multiplication tricks (Khan Academy)", url:"https://www.khanacademy.org/math/arithmetic/multiplication-division"},
- notes:"Multiplication has patterns you can use instead of only memorizing. <b>x10:</b> add a zero. <b>x9 trick:</b> hold up 10 fingers, fold down the finger for the number you're multiplying — fingers to the left are tens, fingers to the right are ones (for 9×6, fold finger 6: 5 left, 4 right = 54). <b>x4:</b> double the number, then double it again.",
+ recap:{
+   summary:"This video shows fast ways to multiply without only relying on memory — using patterns for x10, a finger trick for x9, and doubling for x4.",
+   facts:["Multiplying by 10 just adds a zero (7×10=70).","The 9s finger trick: fold down the finger for the number you're multiplying — fingers left of it are tens, fingers right are ones.","Multiplying by 4 is the same as doubling a number twice."],
+   tips:["Say your times tables out loud while skip-counting — hearing it helps your brain remember it.","Practice the 9s finger trick a few times until it feels automatic."],
+   takeaway:"Multiplication has patterns and shortcuts — you don't have to memorize everything the hard way!"
+ },
  practice:[
-   {q:"7 × 2 =", a:"14"},
-   {q:"9 × 6 = (try the 9s trick!)", a:"54"},
-   {q:"5 × 8 =", a:"40"},
-   {q:"4 × 6 = (double-double)", a:"24"}
+   {q:"7 × 2 =", a:"14", hints:["Think of 7 groups of 2, or 2 groups of 7.","Double 7: 7 + 7."], solution:"7 + 7 = 14, since 7×2 means adding 7 two times.", harder:{q:"7 × 20 = ?", a:"140"}},
+   {q:"9 × 6 = (try the 9s trick!)", a:"54", hints:["Try the 9s finger trick: fold down finger #6.","Or think: 9×6 = (9×5) + 9."], solution:"9×5=45, then add one more 9: 45+9=54.", harder:{q:"9 × 8 = ?", a:"72"}},
+   {q:"5 × 8 =", a:"40", hints:["Skip count by 5s eight times: 5,10,15...","Or think of 5×8 as half of 10×8."], solution:"10×8=80, and 5 is half of 10, so the answer is half of 80: 40.", harder:{q:"5 × 12 = ?", a:"60"}},
+   {q:"4 × 6 = (double-double)", a:"24", hints:["Double 6 to get 12, then double 12.","4×6 is the same as 2×2×6."], solution:"Double 6 = 12, then double again: 12+12 = 24.", harder:{q:"4 × 9 = ?", a:"36"}}
  ],
- challenge:{q:"9 × 12 = ?", a:"108"},
- game:"Brain Break: Set a timer for 60 seconds and skip-count by 9s as high as you can go (9, 18, 27...). Beat your score tomorrow!"},
+ challenge:{q:"9 × 12 = ?", a:"108", hints:["Break 12 into 10 + 2, then multiply each part by 9.","9×10=90 and 9×2=18 — add those together."], solution:"9×10 = 90, 9×2 = 18, and 90+18 = 108."},
+ game:"Set a timer for 60 seconds and skip-count by 9s as high as you can go (9, 18, 27...). Beat your score tomorrow!"},
 
 {n:2, module:"Multiplication Mastery", icon:"✖️", title:"Bigger Numbers & Fact Families",
  video:{label:"Multi-digit multiplication (Khan Academy)", url:"https://www.khanacademy.org/math/cc-fourth-grade-math/imp-multiplication-and-division/imp-multi-digit-multiplication/v/multiplying-2-digit-numbers"},
- notes:"A <b>fact family</b> is a set of 3 numbers linked by multiplication and division. For 6, 7, and 42: 6×7=42, 7×6=42, 42÷6=7, 42÷7=6. Knowing one fact unlocks three more! For 2-digit multiplication, break the number apart by place value (23×4 = 20×4 + 3×4).",
+ recap:{
+   summary:"This video breaks a 2-digit multiplication problem into smaller, easier pieces by splitting one number apart by place value.",
+   facts:["A fact family is 3 numbers connected by multiplication and division, like 6, 7, and 42.","Knowing 6×7=42 means you also know 7×6=42, 42÷6=7, and 42÷7=6.","For 2-digit multiplication, break the number into tens and ones, multiply each part, then add."],
+   tips:["Draw a quick box split (like 20 + 3) to make bigger multiplication feel smaller.","Whenever you learn one multiplication fact, say the whole fact family out loud."],
+   takeaway:"Big multiplication problems become easy once you break them into smaller, friendlier pieces."
+ },
  practice:[
-   {q:"23 × 4 =", a:"92"},
-   {q:"45 × 3 =", a:"135"},
-   {q:"Fact family for 6, 7, 42 — what is 42 ÷ 6 ?", a:"7"},
-   {q:"8 × 7 =", a:"56"}
+   {q:"23 × 4 =", a:"92", hints:["Break 23 into 20 + 3.","20×4=80 and 3×4=12 — add them together."], solution:"20×4=80, 3×4=12, and 80+12=92.", harder:{q:"34 × 4 = ?", a:"136"}},
+   {q:"45 × 3 =", a:"135", hints:["Break 45 into 40 + 5.","40×3=120 and 5×3=15."], solution:"40×3=120, 5×3=15, and 120+15=135.", harder:{q:"52 × 3 = ?", a:"156"}},
+   {q:"Fact family for 6, 7, 42 — what is 42 ÷ 6 ?", a:"7", hints:["Think: what number times 6 equals 42?","6×7=42."], solution:"Since 6×7=42, dividing 42 by 6 gives 7.", harder:{q:"Fact family for 8, 9, 72 — what is 72 ÷ 8 ?", a:"9"}},
+   {q:"8 × 7 =", a:"56", hints:["Think of 8×7 as 8×5 + 8×2.","8×5=40 and 8×2=16."], solution:"8×5=40, plus 8×2=16, gives 56.", harder:{q:"8 × 9 = ?", a:"72"}}
  ],
- challenge:{q:"34 × 6 = ?", a:"204"},
- game:"Brain Break: Quiz a family member with 5 random multiplication facts and see how many you get in under 20 seconds."},
+ challenge:{q:"34 × 6 = ?", a:"204", hints:["Break 34 into 30 + 4.","30×6=180 and 4×6=24."], solution:"30×6=180, 4×6=24, and 180+24=204."},
+ game:"Quiz a family member with 5 random multiplication facts and see how many you get right in under 20 seconds."},
 
 {n:3, module:"Division Detective", icon:"🔍", title:"Division Basics",
  video:{label:"Understanding division (Khan Academy)", url:"https://www.khanacademy.org/math/cc-third-grade-math/intro-to-division"},
- notes:"Division splits a total into equal groups. It's the opposite of multiplication — if you know 6×8=48, then you also know 48÷6=8 and 48÷8=6. Always ask: 'how many equal groups?' or 'how many in each group?'",
+ recap:{
+   summary:"This video explains division as splitting a total into equal groups, and shows how it connects directly to multiplication.",
+   facts:["Division is the opposite of multiplication — if 6×8=48, then 48÷6=8 and 48÷8=6.","Ask yourself: how many equal groups, or how many in each group?","Every division fact has a matching multiplication fact."],
+   tips:["If you get stuck on a division problem, turn it into a multiplication question instead: '6 times what equals 36?'","Keep your times tables handy — they're the secret key to division."],
+   takeaway:"Division and multiplication are two sides of the same coin — knowing one helps you solve the other."
+ },
  practice:[
-   {q:"36 ÷ 6 =", a:"6"},
-   {q:"81 ÷ 9 =", a:"9"},
-   {q:"56 ÷ 8 =", a:"7"},
-   {q:"45 ÷ 5 =", a:"9"}
+   {q:"36 ÷ 6 =", a:"6", hints:["What number times 6 equals 36?","Think of the 6s: 6,12,18,24,30,36."], solution:"6×6=36, so 36÷6=6.", harder:{q:"48 ÷ 6 = ?", a:"8"}},
+   {q:"81 ÷ 9 =", a:"9", hints:["What number times 9 equals 81?","9×9=81."], solution:"Since 9×9=81, 81÷9=9.", harder:{q:"63 ÷ 9 = ?", a:"7"}},
+   {q:"56 ÷ 8 =", a:"7", hints:["What number times 8 equals 56?","8×7=56."], solution:"8×7=56, so 56÷8=7.", harder:{q:"72 ÷ 8 = ?", a:"9"}},
+   {q:"45 ÷ 5 =", a:"9", hints:["Skip count by 5 until you reach 45.","5×9=45."], solution:"5×9=45, so 45÷5=9.", harder:{q:"60 ÷ 5 = ?", a:"12"}}
  ],
- challenge:{q:"96 ÷ 8 = ?", a:"12"},
- game:"Brain Break: Grab 20 small objects (buttons, cereal) and split them into 4 equal groups. Check your division!"},
+ challenge:{q:"96 ÷ 8 = ?", a:"12", hints:["Try 8×10=80 first — that's close. What's left over?","96-80=16, and 16÷8=2, so 10+2."], solution:"8×12=96 because 8×10=80 and 8×2=16, and 80+16=96."},
+ game:"Grab 20 small objects (buttons, cereal, coins) and split them into 4 equal groups. Check your division by counting each group!"},
 
 {n:4, module:"Division Detective", icon:"🔍", title:"Long Division Steps",
  video:{label:"Long division (Khan Academy)", url:"https://www.khanacademy.org/math/cc-fourth-grade-math/imp-multiplication-and-division/imp-division-with-remainders/v/basic-long-division"},
- notes:"Long division follows 4 repeating steps — remember them as <b>D.M.S.B.</b>: <b>D</b>ivide, <b>M</b>ultiply, <b>S</b>ubtract, <b>B</b>ring down. If numbers don't divide evenly, what's left over is the <b>remainder</b>.",
+ recap:{
+   summary:"This video walks through the repeating steps of long division, one digit at a time, so bigger numbers don't feel overwhelming.",
+   facts:["Long division follows 4 repeating steps, remembered as D.M.S.B: Divide, Multiply, Subtract, Bring down.","If numbers don't divide evenly, what's left over is called the remainder.","You repeat the D.M.S.B. steps until there are no more digits to bring down."],
+   tips:["Write your work neatly in columns — long division gets messy fast if numbers aren't lined up.","Double check by multiplying your answer back to see if you get the original number."],
+   takeaway:"Long division is really just the same 4 small steps, repeated again and again."
+ },
  practice:[
-   {q:"84 ÷ 4 =", a:"21"},
-   {q:"156 ÷ 3 =", a:"52"},
-   {q:"91 ÷ 7 =", a:"13"},
-   {q:"245 ÷ 5 =", a:"49"}
+   {q:"84 ÷ 4 =", a:"21", hints:["Divide the tens first: 8÷4.","Then divide the ones: 4÷4, and put the two digits together."], solution:"8÷4=2 (tens) and 4÷4=1 (ones), so the answer is 21.", harder:{q:"96 ÷ 4 = ?", a:"24"}},
+   {q:"156 ÷ 3 =", a:"52", hints:["Start with 15 ÷ 3.","Then handle the last digit: 6 ÷ 3."], solution:"15÷3=5 (which becomes 50), and 6÷3=2, giving 52.", harder:{q:"186 ÷ 3 = ?", a:"62"}},
+   {q:"91 ÷ 7 =", a:"13", hints:["7×10=70 — how much of 91 is left over?","91-70=21, and 21÷7=3."], solution:"7×13=91 because 7×10=70 and 7×3=21, and 70+21=91.", harder:{q:"98 ÷ 7 = ?", a:"14"}},
+   {q:"245 ÷ 5 =", a:"49", hints:["5×40=200 — how much is left over?","245-200=45, and 45÷5=9."], solution:"5×49=245 because 5×40=200 and 5×9=45, and 200+45=245.", harder:{q:"315 ÷ 5 = ?", a:"63"}}
  ],
- challenge:{q:"372 ÷ 6 = ?", a:"62"},
- game:"Brain Break: Detective mission — 'solve' the case of 100 ÷ 8 and figure out the remainder (clue: it's not zero!)."},
+ challenge:{q:"372 ÷ 6 = ?", a:"62", hints:["6×60=360 — how much is left over?","372-360=12, and 12÷6=2."], solution:"6×62=372 because 6×60=360 and 6×2=12, and 360+12=372."},
+ game:"Be a division detective: solve the mystery of 100 ÷ 8 and figure out the remainder (clue: it's not zero!)."},
 
 {n:5, module:"Fraction Princess", icon:"👑", title:"Equivalent Fractions & Simplifying",
  video:{label:"Equivalent fractions (Khan Academy)", url:"https://www.khanacademy.org/math/arithmetic/fraction-arithmetic/fraction-basics/v/equivalent-fractions"},
- notes:"Fractions are <b>equivalent</b> if they show the same amount, like 1/2 = 2/4 = 4/8. Multiply or divide the top AND bottom by the same number to find equivalent fractions. To <b>simplify</b>, divide both parts by their greatest common factor until you can't anymore.",
+ recap:{
+   summary:"This video shows that fractions can look different but mean the exact same amount, like 1/2 and 2/4 and 4/8.",
+   facts:["Equivalent fractions name the same amount, just with different numbers.","Multiply (or divide) the top AND bottom by the same number to make an equivalent fraction.","To simplify, divide the top and bottom by their greatest common factor until you can't anymore."],
+   tips:["Picture a pizza — 1/2 of a pizza looks the same whether you call it 2/4 or 4/8.","When simplifying, try dividing by 2 first, then check if you can simplify again."],
+   takeaway:"Different-looking fractions can still be secretly equal — it's all about what you multiply or divide by."
+ },
  practice:[
-   {q:"1/2 = ?/8  — what number goes on top?", a:"4"},
-   {q:"Simplify 6/8 (write as a/b, e.g. 3/4)", a:"3/4"},
-   {q:"Simplify 9/12", a:"3/4"},
-   {q:"Is 2/3 equal to 4/6? (yes/no)", a:"yes"}
+   {q:"1/2 = ?/8 — what number goes on top?", a:"4", hints:["What do you multiply 2 by to get 8?","Multiply the top by that same number too."], solution:"2×4=8, so multiply the top (1) by 4 as well: 1×4=4. Answer: 4/8.", harder:{q:"2/3 = ?/9 — what goes on top?", a:"6"}},
+   {q:"Simplify 6/8 (write as a/b, e.g. 3/4)", a:"3/4", hints:["What number divides evenly into both 6 and 8?","Try dividing top and bottom by 2."], solution:"6÷2=3 and 8÷2=4, so 6/8 simplifies to 3/4.", harder:{q:"Simplify 10/15", a:"2/3"}},
+   {q:"Simplify 9/12", a:"3/4", hints:["What number divides evenly into both 9 and 12?","Try dividing top and bottom by 3."], solution:"9÷3=3 and 12÷3=4, so 9/12 simplifies to 3/4.", harder:{q:"Simplify 8/16", a:"1/2"}},
+   {q:"Is 2/3 equal to 4/6? (yes/no)", a:"yes", hints:["Multiply 2/3's top and bottom by 2.","2×2=4 and 3×2=6."], solution:"2×2=4 and 3×2=6, so 2/3 = 4/6 is true.", harder:{q:"Is 3/5 equal to 6/10? (yes/no)", a:"yes"}}
  ],
- challenge:{q:"Simplify 18/24 (write as a/b)", a:"3/4"},
- game:"Brain Break: Fold a piece of paper into fourths, then eighths. Shade 1/2 one way and 4/8 the other — same amount!"},
+ challenge:{q:"Simplify 18/24 (write as a/b)", a:"3/4", hints:["Try dividing both by 2 first, then see if you can simplify again.","18÷6=3 and 24÷6=4 — that's the simplest form."], solution:"Both 18 and 24 can be divided by 6: 18÷6=3, 24÷6=4, giving 3/4."},
+ game:"Fold a piece of paper into fourths, then eighths. Shade 1/2 one way and 4/8 the other — see that it's the same amount!"},
 
 {n:6, module:"Fraction Princess", icon:"👑", title:"Adding & Subtracting Fractions",
  video:{label:"Adding fractions (Khan Academy)", url:"https://www.khanacademy.org/math/cc-fifth-grade-math/imp-fractions-2/imp-adding-and-subtracting-fractions-with-unlike-denominators/v/adding-fractions-with-unlike-denominators"},
- notes:"Same denominator? Just add or subtract the numerators. Different denominators? First find a common denominator (a number both bottoms divide into), rewrite both fractions, then add or subtract.",
+ recap:{
+   summary:"This video shows two cases: adding/subtracting fractions that already match, and ones that need a common denominator first.",
+   facts:["Same denominator? Just add or subtract the top numbers (numerators).","Different denominators? Find a common denominator first, rewrite both fractions, then add or subtract.","A common denominator is a number that both bottom numbers can divide into evenly."],
+   tips:["If the denominators are different, try multiplying one by the other to quickly find a common denominator.","Always double-check: does your final answer make sense compared to the two fractions you started with?"],
+   takeaway:"Matching denominators is the key — once fractions speak the 'same language,' adding and subtracting is easy."
+ },
  practice:[
-   {q:"1/4 + 2/4 =", a:"3/4"},
-   {q:"3/5 − 1/5 =", a:"2/5"},
-   {q:"1/2 + 1/4 = (hint: common denominator 4)", a:"3/4"},
-   {q:"2/3 − 1/6 = (hint: common denominator 6)", a:"1/2"}
+   {q:"1/4 + 2/4 =", a:"3/4", hints:["Same denominator — just add the top numbers.","1+2=3, keep the bottom as 4."], solution:"Since the denominators match, add the numerators: 1+2=3, so 3/4.", harder:{q:"2/7 + 3/7 = ?", a:"5/7"}},
+   {q:"3/5 − 1/5 =", a:"2/5", hints:["Same denominator — subtract the top numbers.","3-1=2, keep the bottom as 5."], solution:"3-1=2, and the denominator stays 5: 2/5.", harder:{q:"5/9 − 2/9 = ?", a:"3/9"}},
+   {q:"1/2 + 1/4 = (hint: common denominator 4)", a:"3/4", hints:["Rewrite 1/2 using a denominator of 4.","1/2 = 2/4, then add 2/4 + 1/4."], solution:"1/2 = 2/4. Then 2/4 + 1/4 = 3/4.", harder:{q:"1/3 + 1/6 = ?", a:"1/2"}},
+   {q:"2/3 − 1/6 = (hint: common denominator 6)", a:"1/2", hints:["Rewrite 2/3 using a denominator of 6.","2/3 = 4/6, then subtract 4/6 - 1/6."], solution:"2/3 = 4/6. Then 4/6 - 1/6 = 3/6, which simplifies to 1/2.", harder:{q:"3/4 − 1/8 = ?", a:"5/8"}}
  ],
- challenge:{q:"3/4 + 5/8 = ? (write as a/b, improper is ok e.g. 11/8)", a:"11/8"},
- game:"Brain Break: Cut a sandwich or paper 'pizza' into eighths — combine slices to show 3/8 + 2/8."},
+ challenge:{q:"3/4 + 5/8 = ? (write as a/b, improper is ok e.g. 11/8)", a:"11/8", hints:["Common denominator is 8 — rewrite 3/4 first.","3/4 = 6/8, then add 6/8 + 5/8."], solution:"3/4 = 6/8, so 6/8 + 5/8 = 11/8 (a bit more than a whole)."},
+ game:"Cut a sandwich or paper 'pizza' into eighths — combine slices to show 3/8 + 2/8 with real pieces."},
 
 {n:7, module:"Fraction Princess", icon:"👑", title:"Comparing Fractions & Word Problems",
  video:{label:"Comparing fractions (Khan Academy)", url:"https://www.khanacademy.org/math/cc-fourth-grade-math/imp-fractions-3/imp-comparing-fractions/v/comparing-fractions"},
- notes:"To compare fractions, either use a common denominator or picture them as slices of the same pizza — the one covering more of the pizza is bigger. In word problems, draw the model (pizza, cake, cookies) before you calculate.",
+ recap:{
+   summary:"This video compares fractions by giving them the same denominator or picturing them as slices of the same-size pizza.",
+   facts:["To compare fractions, use a common denominator or picture equal-size wholes.","The fraction that covers more of the whole is the bigger fraction.","In word problems, drawing a quick picture (pizza, cake, cookies) helps you see the answer clearly."],
+   tips:["When comparing, ask: are the wholes the same size? A fraction only means something next to a whole.","Read word problems twice — once for the story, once to find the exact numbers."],
+   takeaway:"You can't just look at the top or bottom number alone — comparing fractions means looking at the whole picture."
+ },
  practice:[
-   {q:"Charlotte's cake has 8 slices. She sells 3. What fraction is LEFT? (a/b)", a:"5/8"},
-   {q:"Which is bigger: 3/5 or 2/3? (type the bigger fraction)", a:"2/3"},
-   {q:"Compare 4/10 and 2/5 — are they equal? (yes/no)", a:"yes"},
-   {q:"A ribbon is cut into 6 equal pieces. Charlotte uses 4 for bows. What fraction is used? (a/b)", a:"4/6"}
+   {q:"Charlotte's cake has 8 slices. She sells 3. What fraction is LEFT? (a/b)", a:"5/8", hints:["How many slices remain out of the total 8?","8-3=5 slices left."], solution:"8-3=5 slices remain, so 5/8 of the cake is left.", harder:{q:"A pizza has 10 slices. 4 are eaten. What fraction is LEFT?", a:"6/10"}},
+   {q:"Which is bigger: 3/5 or 2/3? (type the bigger fraction)", a:"2/3", hints:["Find a common denominator — 15 works for both.","3/5=9/15 and 2/3=10/15 — which is more?"], solution:"3/5=9/15 and 2/3=10/15. Since 10 is more than 9, 2/3 is bigger.", harder:{q:"Which is bigger: 5/6 or 3/4? (type the bigger fraction)", a:"5/6"}},
+   {q:"Compare 4/10 and 2/5 — are they equal? (yes/no)", a:"yes", hints:["Try simplifying 4/10.","4÷2=2 and 10÷2=5, so 4/10 becomes 2/5."], solution:"4/10 simplifies to 2/5, so they are equal.", harder:{q:"Is 6/8 equal to 3/4? (yes/no)", a:"yes"}},
+   {q:"A ribbon is cut into 6 equal pieces. Charlotte uses 4 for bows. What fraction is used? (a/b)", a:"4/6", hints:["How many pieces used out of the total?","4 used out of 6 total."], solution:"4 out of 6 pieces used means the fraction used is 4/6.", harder:{q:"A ribbon has 10 pieces. 7 are used. What fraction is used?", a:"7/10"}}
  ],
- challenge:{q:"Put in order from LEAST to greatest: 1/2, 3/8, 5/6 (type smallest first, separated by commas)", a:"3/8,1/2,5/6"},
- game:"Brain Break: Draw 3 same-size rectangles. Shade 1/2, 3/8, and 5/6 to see which is really biggest."},
+ challenge:{q:"Put in order from LEAST to greatest: 1/2, 3/8, 5/6 (type smallest first, separated by commas)", a:"3/8,1/2,5/6", hints:["Give them all the same denominator, like 24.","3/8=9/24, 1/2=12/24, 5/6=20/24 — now order those."], solution:"3/8=9/24, 1/2=12/24, 5/6=20/24. From least to greatest: 3/8, 1/2, 5/6."},
+ game:"Draw 3 same-size rectangles. Shade 1/2, 3/8, and 5/6 to see with your own eyes which is really biggest."},
 
 {n:8, module:"Decimal Dash", icon:"💵", title:"Decimals & Money",
  video:{label:"Decimals (Khan Academy)", url:"https://www.khanacademy.org/math/cc-fifth-grade-math/imp-decimals"},
- notes:"Decimal place value: the first spot after the decimal point is <b>tenths</b>, the next is <b>hundredths</b> — just like cents in money! To add or subtract decimals, line up the decimal points first. 3/4 as a decimal is 0.75.",
+ recap:{
+   summary:"This video connects decimals to money — tenths and hundredths work exactly like dimes and pennies.",
+   facts:["The first spot after the decimal point is tenths; the next is hundredths.","To add or subtract decimals, line up the decimal points first.","3/4 written as a decimal is 0.75 — just like 3 quarters equal 75 cents."],
+   tips:["Think of money whenever decimals feel confusing — dollars and cents are decimals in disguise.","Always line up decimal points in a neat column before adding or subtracting."],
+   takeaway:"Decimals aren't new math — they're just another way to write the money math you already know."
+ },
  practice:[
-   {q:"$3.25 + $1.40 =", a:"4.65"},
-   {q:"$10.00 − $6.75 =", a:"3.25"},
-   {q:"Which is bigger: 0.6 or 0.45? (type the bigger one)", a:"0.6"},
-   {q:"Write 3/4 as a decimal", a:"0.75"}
+   {q:"$3.25 + $1.40 =", a:"4.65", hints:["Line up the decimal points before adding.","Add the cents first, then the dollars."], solution:"Lining up the decimals: 3.25 + 1.40 = 4.65.", harder:{q:"$6.40 + $2.75 = ?", a:"9.15"}},
+   {q:"$10.00 − $6.75 =", a:"3.25", hints:["Line up the decimal points before subtracting.","Think of it like counting change from $10."], solution:"$10.00 − $6.75 = $3.25, just like making change.", harder:{q:"$15.00 − $8.60 = ?", a:"6.4"}},
+   {q:"Which is bigger: 0.6 or 0.45? (type the bigger one)", a:"0.6", hints:["Compare the tenths place first: 6 vs 4.","6 tenths is more than 4 tenths."], solution:"0.6 has 6 in the tenths place, 0.45 has 4 — since 6 is more, 0.6 is bigger.", harder:{q:"Which is bigger: 0.32 or 0.4?", a:"0.4"}},
+   {q:"Write 3/4 as a decimal", a:"0.75", hints:["Think: how many quarters make one dollar?","4 quarters = $1.00, so 3 quarters = $0.75."], solution:"3/4 equals 3 out of 4 equal parts, which equals 0.75 (like 3 quarters).", harder:{q:"Write 1/4 as a decimal", a:"0.25"}}
  ],
- challenge:{q:"Charlotte sells 3 bows for $4.25 each. What's the total?", a:"12.75"},
- game:"Brain Break: Grab real (or pretend) coins and make exactly $1.35 using the fewest coins possible."},
+ challenge:{q:"Charlotte sells 3 bows for $4.25 each. What's the total?", a:"12.75", hints:["Multiply the price by how many bows were sold.","3×4 = 12, and 3×0.25 = 0.75."], solution:"3×4.25 = (3×4) + (3×0.25) = 12 + 0.75 = $12.75."},
+ game:"Grab real (or pretend) coins and try to make exactly $1.35 using the fewest coins possible."},
 
 {n:9, module:"Beginning Algebra", icon:"🧮", title:"Variables & Expressions",
  video:{label:"Intro to variables (Khan Academy)", url:"https://www.khanacademy.org/math/pre-algebra/pre-algebra-equations-expressions"},
- notes:"A <b>variable</b> is a letter that stands for an unknown number. An <b>expression</b> is a math phrase with numbers, variables, and operations (no equal sign). 'Five more than x' becomes x + 5. To <b>evaluate</b> an expression, substitute a number in for the variable.",
+ recap:{
+   summary:"This video introduces variables as letters that stand in for mystery numbers, and shows how to turn words into math expressions.",
+   facts:["A variable is a letter that stands for an unknown number, like x or n.","An expression is a math phrase with numbers, variables, and operations — but no equal sign.","To evaluate an expression, substitute a number in for the variable and solve."],
+   tips:["Look for key words: 'more than' means add, 'less than' means subtract, 'times' means multiply, 'divided by' means divide.","Whenever you see a letter in math, just think of it as a placeholder for a number you don't know yet."],
+   takeaway:"A variable is just a stand-in for a number — once you know its value, it works exactly like a regular number."
+ },
  practice:[
-   {q:"Write an expression: 'five more than x'", a:"x+5"},
-   {q:"Evaluate 3x when x = 4", a:"12"},
-   {q:"Write an expression: 'a number n divided by 2'", a:"n/2"},
-   {q:"Evaluate n − 7 when n = 15", a:"8"}
+   {q:"Write an expression: 'five more than x'", a:"x+5", hints:["'More than' means add.","Put x first, then add 5."], solution:"'5 more than x' means start with x and add 5: x+5.", harder:{q:"Write an expression: 'seven more than y'", a:"y+7"}},
+   {q:"Evaluate 3x when x = 4", a:"12", hints:["Replace x with 4 in 3x.","3x means 3 times x."], solution:"3x with x=4 means 3×4=12.", harder:{q:"Evaluate 5x when x = 3", a:"15"}},
+   {q:"Write an expression: 'a number n divided by 2'", a:"n/2", hints:["'Divided by' means division.","Put n on top, 2 on the bottom."], solution:"'A number n divided by 2' is written as n/2.", harder:{q:"Write an expression: 'a number m divided by 4'", a:"m/4"}},
+   {q:"Evaluate n − 7 when n = 15", a:"8", hints:["Replace n with 15.","15 minus 7."], solution:"n−7 with n=15 means 15−7=8.", harder:{q:"Evaluate n − 9 when n = 20", a:"11"}}
  ],
- challenge:{q:"Evaluate 2x + 3 when x = 6", a:"15"},
- game:"Brain Break: Pick a mystery number, don't tell anyone — give a friend an expression like 'my number times 2 plus 1 = 11' and have them solve for your number."},
+ challenge:{q:"Evaluate 2x + 3 when x = 6", a:"15", hints:["First multiply 2×6.","Then add 3 to that answer."], solution:"2×6=12, then 12+3=15."},
+ game:"Pick a mystery number and don't tell anyone — give a friend an expression like 'my number times 2 plus 1 = 11' and have them figure out your number."},
 
 {n:10, module:"Beginning Algebra", icon:"🧮", title:"One-Step Equations",
  video:{label:"Solving one-step equations (Khan Academy)", url:"https://www.khanacademy.org/math/pre-algebra/pre-algebra-equations-expressions/pre-algebra-one-step-equations/v/one-step-equation-intuition"},
- notes:"An equation has an equal sign — both sides must always balance, like a seesaw. To solve, do the <b>opposite (inverse) operation</b> to both sides: undo addition with subtraction, undo multiplication with division, and so on.",
+ recap:{
+   summary:"This video shows equations as a balanced seesaw — whatever you do to one side, you must do to the other side too.",
+   facts:["An equation has an equal sign, and both sides must always stay balanced.","To solve, use the opposite (inverse) operation on both sides.","Undo addition with subtraction, undo multiplication with division, and so on."],
+   tips:["Always check your answer by putting it back into the original equation to see if both sides match.","Picture a real seesaw — if you add weight to one side, you must add the same weight to the other to stay balanced."],
+   takeaway:"Solving an equation is just 'undoing' whatever was done to the variable, one step at a time."
+ },
  practice:[
-   {q:"x + 5 = 12, x = ?", a:"7"},
-   {q:"y − 3 = 10, y = ?", a:"13"},
-   {q:"4x = 20, x = ?", a:"5"},
-   {q:"n / 3 = 6, n = ?", a:"18"}
+   {q:"x + 5 = 12, x = ?", a:"7", hints:["What number plus 5 equals 12?","Undo the +5 by subtracting 5 from both sides."], solution:"12−5=7, so x=7. Check: 7+5=12 ✓", harder:{q:"x + 8 = 20, x = ?", a:"12"}},
+   {q:"y − 3 = 10, y = ?", a:"13", hints:["What number minus 3 equals 10?","Undo the −3 by adding 3 to both sides."], solution:"10+3=13, so y=13. Check: 13−3=10 ✓", harder:{q:"y − 6 = 14, y = ?", a:"20"}},
+   {q:"4x = 20, x = ?", a:"5", hints:["What number times 4 equals 20?","Undo the ×4 by dividing both sides by 4."], solution:"20÷4=5, so x=5. Check: 4×5=20 ✓", harder:{q:"6x = 42, x = ?", a:"7"}},
+   {q:"n / 3 = 6, n = ?", a:"18", hints:["What number divided by 3 equals 6?","Undo the ÷3 by multiplying both sides by 3."], solution:"6×3=18, so n=18. Check: 18÷3=6 ✓", harder:{q:"n / 4 = 9, n = ?", a:"36"}}
  ],
- challenge:{q:"7x = 63, x = ?", a:"9"},
- game:"Brain Break: Use a real balance/seesaw idea — put 5 books on one side, ask 'how many go on the other side to balance if 2 are already there?' (that's x + 2 = 5)."},
+ challenge:{q:"7x = 63, x = ?", a:"9", hints:["What number times 7 equals 63?","Undo the ×7 by dividing both sides by 7."], solution:"63÷7=9, so x=9. Check: 7×9=63 ✓"},
+ game:"Use a real balance or seesaw idea: put 5 books on one side, then ask 'how many go on the other side to balance if 2 are already there?' (that's x + 2 = 5)."},
 
 {n:11, module:"Geometry Grid", icon:"📐", title:"Area & Perimeter",
  video:{label:"Area and perimeter (Khan Academy)", url:"https://www.khanacademy.org/math/basic-geo/basic-geo-area-and-perimeter"},
- notes:"<b>Perimeter</b> is the distance AROUND a shape — add up all the sides. <b>Area</b> is the space INSIDE a shape. For a rectangle: Area = length × width. For a triangle: Area = 1/2 × base × height.",
+ recap:{
+   summary:"This video shows the difference between perimeter (the distance around a shape) and area (the space inside a shape).",
+   facts:["Perimeter = add up all the sides of a shape.","Area of a rectangle = length × width.","Area of a triangle = 1/2 × base × height."],
+   tips:["Remember: perimeter is like walking around the edge of a yard; area is like how much grass covers the yard.","Always double check which formula the question wants — area or perimeter — before you calculate."],
+   takeaway:"Perimeter measures the outside edge; area measures the space inside — two different questions with two different formulas."
+ },
  practice:[
-   {q:"Rectangle 5 by 3 — Area?", a:"15"},
-   {q:"Rectangle 5 by 3 — Perimeter?", a:"16"},
-   {q:"Triangle: base 6, height 4 — Area?", a:"12"},
-   {q:"Square with side 7 — Perimeter?", a:"28"}
+   {q:"Rectangle 5 by 3 — Area?", a:"15", hints:["Area of a rectangle = length × width.","5×3."], solution:"Area = length×width = 5×3 = 15.", harder:{q:"Rectangle 7 by 4 — Area?", a:"28"}},
+   {q:"Rectangle 5 by 3 — Perimeter?", a:"16", hints:["Perimeter = add up all 4 sides.","Or use: 2 × (length + width)."], solution:"2×(5+3) = 2×8 = 16.", harder:{q:"Rectangle 7 by 4 — Perimeter?", a:"22"}},
+   {q:"Triangle: base 6, height 4 — Area?", a:"12", hints:["Area of a triangle = 1/2 × base × height.","1/2 × 6 × 4."], solution:"1/2 × 6 × 4 = 1/2 × 24 = 12.", harder:{q:"Triangle: base 8, height 5 — Area?", a:"20"}},
+   {q:"Square with side 7 — Perimeter?", a:"28", hints:["A square has 4 equal sides.","Multiply the side length by 4."], solution:"7×4=28.", harder:{q:"Square with side 9 — Perimeter?", a:"36"}}
  ],
- challenge:{q:"Rectangle: length 12, width 5 — what is the AREA?", a:"60"},
- game:"Brain Break: Measure your bedroom door with a ruler or tape measure and calculate its area."},
+ challenge:{q:"Rectangle: length 12, width 5 — what is the AREA?", a:"60", hints:["Area = length × width.","12×5."], solution:"12×5=60."},
+ game:"Measure your bedroom door with a ruler or tape measure and calculate its area."},
 
 {n:12, module:"Geometry Grid", icon:"📐", title:"Volume & Coordinate Grid",
  video:{label:"Volume of rectangular prisms (Khan Academy)", url:"https://www.khanacademy.org/math/basic-geo/basic-geo-volume-surface-area"},
- notes:"<b>Volume</b> measures the space INSIDE a 3D shape: Volume = length × width × height. On a <b>coordinate grid</b>, points are written (x, y) — x tells you how far left/right, y tells you how far up/down. Positive-positive points land in Quadrant I (top right).",
+ recap:{
+   summary:"This video explains volume as the space inside a 3D shape, and shows how to plot and read points on a coordinate grid.",
+   facts:["Volume = length × width × height.","On a coordinate grid, points are written (x, y) — x is left/right, y is up/down.","Positive-positive points land in Quadrant I (top right); negative-positive points land in Quadrant II (top left)."],
+   tips:["Picture volume as filling a box with unit cubes — count how many would fit.","When plotting points, always move left/right (x) first, then up/down (y)."],
+   takeaway:"Volume tells you how much space is inside a 3D shape, while coordinates tell you exactly where a point sits on a flat grid."
+ },
  practice:[
-   {q:"Volume: length 4, width 3, height 2", a:"24"},
-   {q:"Point (3, 4) is in which quadrant? (type I, II, III, or IV)", a:"I"},
-   {q:"Volume of a cube with side 5", a:"125"},
-   {q:"Point (-2, 3) is in which quadrant? (type I, II, III, or IV)", a:"II"}
+   {q:"Volume: length 4, width 3, height 2", a:"24", hints:["Volume = length × width × height.","4×3=12, then 12×2."], solution:"4×3×2 = 12×2 = 24.", harder:{q:"Volume: length 5, width 2, height 3", a:"30"}},
+   {q:"Point (3, 4) is in which quadrant? (type I, II, III, or IV)", a:"I", hints:["Both numbers are positive.","Positive-positive points are in the top-right."], solution:"x=3 (positive) and y=4 (positive) means Quadrant I.", harder:{q:"Point (5, 2) is in which quadrant?", a:"I"}},
+   {q:"Volume of a cube with side 5", a:"125", hints:["A cube has equal length, width, and height.","5×5×5."], solution:"5×5=25, then 25×5=125.", harder:{q:"Volume of a cube with side 4", a:"64"}},
+   {q:"Point (-2, 3) is in which quadrant? (type I, II, III, or IV)", a:"II", hints:["x is negative, y is positive.","Negative-positive points are top-left."], solution:"x=-2 (negative) and y=3 (positive) means Quadrant II.", harder:{q:"Point (-4, -1) is in which quadrant?", a:"III"}}
  ],
- challenge:{q:"Volume: length 6, width 4, height 3", a:"72"},
- game:"Brain Break: Build a small box shape from building blocks or sugar cubes and count how many cubes fill it — that's the volume!"},
+ challenge:{q:"Volume: length 6, width 4, height 3", a:"72", hints:["Multiply all three dimensions together.","6×4=24, then 24×3."], solution:"6×4×3 = 24×3 = 72."},
+ game:"Build a small box shape from building blocks or sugar cubes and count how many cubes fill it — that's the volume!"},
 
 {n:13, module:"Boss Battle", icon:"⚔️", title:"Mixed Review + Word Problem Bootcamp",
  video:{label:"Word problem strategies (Khan Academy)", url:"https://www.khanacademy.org/math/pre-algebra/pre-algebra-arith-prop"},
- notes:"Big Word Problem Secret — use <b>G.U.C.C.</b>: <b>G</b>iven info, <b>U</b>nknown (what's being asked), <b>C</b>hoose the operation, <b>C</b>heck your answer. Today mixes everything you've learned so far!",
+ recap:{
+   summary:"This video shares a step-by-step strategy for tackling word problems so the words don't feel more confusing than the math.",
+   facts:["G.U.C.C. stands for: Given info, Unknown (what's being asked), Choose the operation, Check your answer.","Underlining the numbers and circling the question helps you know exactly what to solve.","Most word problem struggles come from not knowing what operation to use — not from the math itself."],
+   tips:["Before calculating anything, restate the question in your own words.","After solving, ask: does this answer make sense in real life?"],
+   takeaway:"Word problems get easier when you slow down and follow the same 4 steps every time: Given, Unknown, Choose, Check."
+ },
  practice:[
-   {q:"8 × 7 =", a:"56"},
-   {q:"72 ÷ 9 =", a:"8"},
-   {q:"3/4 − 1/4 =", a:"1/2"},
-   {q:"5x = 45, x = ?", a:"9"},
-   {q:"Rectangle 6 by 4 — area?", a:"24"},
-   {q:"Charlotte earns $4.50 per bow and sells 5 bows. How much does she earn in total?", a:"22.5"}
+   {q:"8 × 7 =", a:"56", hints:["Think 8×7 as 8×5 + 8×2.","40+16."], solution:"8×5=40, 8×2=16, and 40+16=56.", harder:{q:"9 × 7 = ?", a:"63"}},
+   {q:"72 ÷ 9 =", a:"8", hints:["What number times 9 equals 72?","9×8=72."], solution:"9×8=72, so 72÷9=8.", harder:{q:"81 ÷ 9 = ?", a:"9"}},
+   {q:"3/4 − 1/4 =", a:"1/2", hints:["Same denominator, subtract the tops.","3-1=2, so 2/4 — can that simplify?"], solution:"3-1=2 over 4 is 2/4, which simplifies to 1/2.", harder:{q:"5/6 − 1/6 = ?", a:"4/6"}},
+   {q:"5x = 45, x = ?", a:"9", hints:["What number times 5 equals 45?","45÷5."], solution:"45÷5=9.", harder:{q:"8x = 64, x = ?", a:"8"}},
+   {q:"Rectangle 6 by 4 — area?", a:"24", hints:["Area = length × width.","6×4."], solution:"6×4=24.", harder:{q:"Rectangle 9 by 3 — Area?", a:"27"}},
+   {q:"Charlotte earns $4.50 per bow and sells 5 bows. How much does she earn in total?", a:"22.5", hints:["Multiply the price by how many bows.","4.50×5."], solution:"4.50×5 = 22.50.", harder:{q:"Charlotte earns $3.50 per bow and sells 6. Total?", a:"21"}}
  ],
- challenge:{q:"Charlotte has $30. She spends $12.75 on ribbon and $8.50 on glue. How much money does she have LEFT?", a:"8.75"},
- game:"Boss Battle Bonus: Time yourself doing all 6 questions above — try to beat your time tomorrow on Day 14!"},
+ challenge:{q:"Charlotte has $30. She spends $12.75 on ribbon and $8.50 on glue. How much money does she have LEFT?", a:"8.75", hints:["First add up what she spent altogether.","12.75+8.50=21.25, then subtract that from $30."], solution:"12.75+8.50=21.25. Then 30-21.25=8.75."},
+ game:"Boss Battle Bonus: time yourself doing all 6 questions above — try to beat your time tomorrow on Day 14!"}
 ];
 
 /* Reading passages — Charlotte's Bow Boutique serial story */
@@ -553,7 +578,6 @@ const FLASHCARDS = [
  {cat:"Reading", f:"Vocabulary", b:"Words and their meanings used within a passage."}
 ];
 
-/* Final Challenge — Day 14 */
 const FINAL = [
  {q:"8 × 9 =", a:"72"},{q:"7 × 6 =", a:"42"},{q:"12 × 4 =", a:"48"},
  {q:"63 ÷ 7 =", a:"9"},{q:"144 ÷ 12 =", a:"12"},{q:"96 ÷ 8 =", a:"12"},
@@ -568,16 +592,15 @@ const FINAL = [
 
 /* ============================= STATE ============================= */
 const state = {
-  completed:{}, // day -> true
-  bows:0, stars:0, gems:0, trophies:0,
-  answers:{}, // per-day per-question boolean
-  reflections:{},
-  confidence:{},
-  finalScore:null,
-  certName:"Dayanna"
+  completed:{}, bows:0, stars:0, gems:0, trophies:0,
+  reflections:{}, confidence:{}, finalScore:null, certName:"Dayanna",
+  q:{},          // per-question adaptive state, keyed by qkey
+  timerState:{}  // per-day brain break timer state
 };
 let currentView = "home";
 let flashIndex = 0, flashFilter="All", flashOrder=[];
+let timerInterval = null;
+let activeTimerDay = null;
 
 /* ============================= HELPERS ============================= */
 function norm(s){ return (s+"").trim().toLowerCase().replace(/\s+/g,"").replace(/[$%]/g,""); }
@@ -597,6 +620,10 @@ function levelFor(count){
 }
 function totalCompleted(){ return Object.keys(state.completed).length; }
 function bowSvg(sz){ return '<svg class="bow" style="width:'+(sz||16)+'px;height:'+(sz||16)+'px" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M32 32c-6-10-20-14-26-8s2 20 12 16c-8 6-14 18-6 22s16-10 20-20c4 10 12 26 20 22s2-16-6-22c10 4 18-10 12-16s-20 2-26 8z" fill="#F4C6D6" stroke="#C9A24B" stroke-width="2"/><circle cx="32" cy="32" r="5" fill="#1B2A4A"/></svg>'; }
+function getQ(key){
+  if(!state.q[key]) state.q[key] = {attempts:0, status:'active', hintLevel:0, harderStatus:null, recheckStatus:null};
+  return state.q[key];
+}
 
 /* ============================= RENDER: NAV ============================= */
 function renderNav(){
@@ -621,7 +648,6 @@ function navBtn(view,label){
   const active = currentView===view ? ' active' : '';
   return '<button class="navbtn'+active+'" data-view="'+view+'">'+label+chk+'</button>';
 }
-
 function renderTopStats(){
   document.getElementById('topStats').innerHTML =
     '<div class="stat-pill">'+bowSvg(14)+' '+state.bows+' Bows</div>'+
@@ -647,21 +673,148 @@ function renderHome(){
   html += '<div class="mini-stat"><div class="num">'+pct+'%</div><div class="lab">Complete</div></div>';
   html += '<div class="mini-stat"><div class="num">'+level+'</div><div class="lab">Current Level</div></div>';
   html += '</div></div>';
-
   html += '<div class="card"><div class="eyebrow">How this workbook works</div><h2>Your 15–30 Minute Daily Routine</h2>';
-  html += '<div class="notes-box">1. Watch the short video 🎥 &nbsp; 2. Read the guided notes 📝 &nbsp; 3. Solve 4 practice problems ✏️ &nbsp; 4. Try the challenge problem ⭐ &nbsp; 5. Read a Charlotte\'s Bow Boutique chapter 📖 &nbsp; 6. Take a Brain Break 🧠 &nbsp; 7. Rate your confidence 💙 &nbsp; 8. Mark the day complete!</div>';
-  html += '<div class="notes-box" style="border-left-color:var(--gold)"><b>The 80/20 rule:</b> these 14 days focus on the small set of skills — multiplication & division fluency, fraction sense, decimals, one-step algebra, and area/volume — that show up in the vast majority of 6th grade math problems. Master these first and 6th grade will feel so much easier!</div>';
+  html += '<div class="recap-box">1. Watch the short video 🎥 &nbsp; 2. Read the Video Recap 📺 &nbsp; 3. Solve practice problems ✏️ (hints if stuck!) &nbsp; 4. Try the challenge ⭐ &nbsp; 5. Read a Charlotte\'s Bow Boutique chapter 📖 &nbsp; 6. Take a timed Brain Break 🧠⏱ &nbsp; 7. Rate your confidence 💙 &nbsp; 8. Mark the day complete!</div>';
+  html += '<div class="recap-box" style="border-left-color:var(--gold)"><b>The 80/20 rule:</b> these 14 days focus on the small set of skills — multiplication & division fluency, fraction sense, decimals, one-step algebra, and area/volume — that show up in the vast majority of 6th grade math problems. Master these first and 6th grade will feel so much easier!</div>';
+  html += '<div class="recap-box" style="border-left-color:#B282D8"><b>How practice works:</b> get it right, and a bonus Level-Up question appears to stretch your thinking! Get stuck, and hints pop up to guide you — after 4 tries you can skip and see a clear, step-by-step solution (plus a quick re-try to lock it in).</div>';
   html += '<button class="complete-btn" onclick="currentView=\'day1\';render()">Start Day 1 →</button>';
   html += '</div>';
-
   html += '<div class="card"><div class="eyebrow">Delaware-aligned</div><h2>Standards This Workbook Covers</h2>';
   html += '<p style="line-height:1.6; font-size:14.5px;">Delaware follows the Common Core-based Delaware Content Standards for math. This workbook targets the core Grade 6 focus areas Dayanna will see at Shue-Medill Middle School: multiplying &amp; dividing fluently, working with fractions and decimals, writing and solving expressions/equations, and finding area, perimeter, and volume.</p></div>';
-
   document.getElementById('content').innerHTML = html;
 }
 
+/* ============================= ADAPTIVE QUESTION ENGINE ============================= */
+function qBlockHTML(key, qObj, label){
+  const st = getQ(key);
+  let html = '<li class="qitem" id="wrap_'+key+'">';
+  html += '<div class="qtext">'+label+qObj.q+'</div>';
+
+  if(st.status==='active'){
+    html += '<input type="text" id="inp_'+key+'" placeholder="answer"> <button class="check-btn" onclick="checkQ(\''+key+'\')">Check</button>';
+    if(st.attempts>0 && st.attempts<4){
+      html += ' <button class="hint-btn" onclick="showHint(\''+key+'\')">💡 Hint</button>';
+    }
+    if(st.attempts>=4){
+      html += ' <button class="skip-btn" onclick="revealSolution(\''+key+'\')">Show me how to solve it</button>';
+    }
+    html += '<div class="fb" id="fb_'+key+'"></div>';
+    if(st.attempts>0 && st.hintLevel>0){
+      const hints = qObj.hints || [];
+      const h = hints[Math.min(st.hintLevel-1, hints.length-1)] || "Try breaking the problem into smaller steps.";
+      html += '<div class="hint-box">💡 Hint '+st.hintLevel+': '+h+'</div>';
+    }
+    if(st.attempts>0){
+      html += '<div class="attempt-note">Attempt '+st.attempts+' of 4'+(st.attempts>=4?' — you can keep trying or see the solution above.':'')+'</div>';
+    }
+  }
+  else if(st.status==='correct'){
+    html += '<div class="fb ok">✔ Correct! Nice work.'+(st.attempts>0?' (got it after '+ (st.attempts+1) +' tries — persistence pays off!)':'')+'</div>';
+    if(qObj.harder){
+      html += harderBlockHTML(key, qObj.harder);
+    }
+  }
+  else if(st.status==='revealed'){
+    html += '<div class="solution-box"><b>Correct answer: '+qObj.a+'</b><br>'+qObj.solution+'</div>';
+    html += recheckBlockHTML(key, qObj);
+  }
+  html += '</li>';
+  return html;
+}
+function harderBlockHTML(key, harder){
+  const hk = key+'_h';
+  const st = getQ(hk);
+  let html = '<div class="harder-box" id="wrap_'+hk+'">';
+  if(st.status==='active'){
+    html += '<div class="qtext">🚀 Level-Up Bonus: '+harder.q+'</div>';
+    html += '<input type="text" id="inp_'+hk+'" placeholder="answer"> <button class="check-btn" onclick="checkHarder(\''+key+'\',\''+harder.a.replace(/'/g,"\\'")+'\')">Check</button>';
+    html += '<div class="fb" id="fb_'+hk+'"></div>';
+  } else if(st.status==='correct'){
+    html += '<div class="fb ok">🌟 Awesome — you leveled up! You really understand this.</div>';
+  } else if(st.status==='revealed'){
+    html += '<div class="fb no">So close! The answer was '+harder.a+'. Great effort trying the bonus round!</div>';
+  }
+  html += '</div>';
+  return html;
+}
+function recheckBlockHTML(key, qObj){
+  const rk = key+'_r';
+  const st = getQ(rk);
+  let html = '<div class="recheck-box" id="wrap_'+rk+'">';
+  if(st.status!=='correct' && st.status!=='revealed'){
+    html += '<div class="qtext">✅ Quick Check: now that you saw the steps, try typing the answer to <i>'+qObj.q+'</i> once more:</div>';
+    html += '<input type="text" id="inp_'+rk+'" placeholder="answer"> <button class="check-btn" onclick="checkRecheck(\''+key+'\')">Check</button>';
+    html += '<div class="fb" id="fb_'+rk+'"></div>';
+  } else if(st.status==='correct'){
+    html += '<div class="fb ok">✔ Locked it in! You understand this now. 🎉</div>';
+  } else {
+    html += '<div class="fb no">That\'s okay — re-read the steps above whenever you\'re ready. You can keep going!</div>';
+  }
+  html += '</div>';
+  return html;
+}
+function checkQ(key){
+  const parts = keyParts(key);
+  const qObj = getQObj(parts);
+  const st = getQ(key);
+  const val = document.getElementById('inp_'+key).value;
+  const ok = checkAnswer(val, qObj.a);
+  if(ok){
+    st.status = 'correct';
+    if(!st.rewarded){ st.rewarded=true; if(parts.type==='challenge'){ state.gems++; } else { state.stars++; } renderTopStats(); }
+  } else {
+    st.attempts++;
+    st.hintLevel = Math.min(st.attempts, (qObj.hints||[]).length || 1);
+  }
+  rerenderQuestionArea(parts);
+}
+function showHint(key){
+  const st = getQ(key);
+  const parts = keyParts(key);
+  const qObj = getQObj(parts);
+  st.hintLevel = Math.min(st.hintLevel+1, (qObj.hints||[]).length);
+  rerenderQuestionArea(parts);
+}
+function revealSolution(key){
+  const st = getQ(key);
+  st.status = 'revealed';
+  rerenderQuestionArea(keyParts(key));
+}
+function checkHarder(key, correctAnswer){
+  const hk = key+'_h';
+  const st = getQ(hk);
+  const val = document.getElementById('inp_'+hk).value;
+  const ok = checkAnswer(val, correctAnswer);
+  st.status = ok ? 'correct' : 'revealed';
+  if(ok && !st.rewarded){ st.rewarded=true; state.gems++; renderTopStats(); }
+  rerenderQuestionArea(keyParts(key));
+}
+function checkRecheck(key){
+  const parts = keyParts(key);
+  const qObj = getQObj(parts);
+  const rk = key+'_r';
+  const st = getQ(rk);
+  const val = document.getElementById('inp_'+rk).value;
+  st.status = checkAnswer(val, qObj.a) ? 'correct' : 'revealed';
+  rerenderQuestionArea(parts);
+}
+function keyParts(key){
+  // key formats: d{day}p{idx}  or  d{day}c
+  const m = key.match(/^d(\d+)p(\d+)$/);
+  if(m) return {day:parseInt(m[1]), type:'practice', idx:parseInt(m[2])};
+  const c = key.match(/^d(\d+)c$/);
+  return {day:parseInt(c[1]), type:'challenge'};
+}
+function getQObj(parts){
+  const d = DAYS[parts.day-1];
+  return parts.type==='practice' ? d.practice[parts.idx] : d.challenge;
+}
+function rerenderQuestionArea(parts){
+  renderDay(parts.day, true);
+}
+
 /* ============================= RENDER: DAY ============================= */
-function renderDay(n){
+function renderDay(n, preserveScroll){
   const d = DAYS[n-1];
   const r = READING[n-1];
   const isDone = !!state.completed[n];
@@ -670,24 +823,25 @@ function renderDay(n){
   html += '<h2>'+d.title+'</h2>';
   html += '<div class="pill-row"><span class="badge">⏱ 15–30 min</span>'+(isDone?'<span class="badge" style="background:var(--mint);border-color:#7CC79E;">✅ Completed</span>':'')+'</div>';
   html += '<a class="video-btn" href="'+d.video.url+'" target="_blank" rel="noopener">🎥 Watch: '+d.video.label+'</a>';
-  html += '<div class="notes-box"><b>Guided Notes:</b> '+d.notes+'</div>';
 
-  html += '<h3 style="color:var(--navy); margin-top:20px;">✏️ Practice Problems</h3><ul class="qlist">';
-  d.practice.forEach((p,i)=>{
-    html += '<li class="qitem"><div class="qtext">'+(i+1)+'. '+p.q+'</div>';
-    html += '<input type="text" id="d'+n+'q'+i+'" placeholder="answer"> <button class="check-btn" onclick="gradePractice('+n+','+i+')">Check</button>';
-    html += '<div class="fb" id="fb'+n+'q'+i+'"></div></li>';
-  });
-  html += '</ul>';
-
-  html += '<div class="challenge-box"><div class="qtext">⭐ Challenge: '+d.challenge.q+'</div>';
-  html += '<input type="text" id="d'+n+'chal" placeholder="answer"> <button class="check-btn" onclick="gradeChallenge('+n+')">Check</button>';
-  html += '<div class="fb" id="fbchal'+n+'"></div></div>';
-
-  html += '<div class="gamebreak">🧠 <div>'+d.game+'</div></div>';
+  html += '<div class="recap-box">';
+  html += '<h4>📺 Video Recap — Summary</h4><div class="recap-summary">'+d.recap.summary+'</div>';
+  html += '<h4>🔑 Key Facts</h4><ul class="fact-list">'+d.recap.facts.map(f=>'<li>'+f+'</li>').join('')+'</ul>';
+  html += '<h4>💡 Tips &amp; Tricks</h4><ul class="tip-list">'+d.recap.tips.map(t=>'<li>'+t+'</li>').join('')+'</ul>';
+  html += '<div class="takeaway-line">🏆 Takeaway: '+d.recap.takeaway+'</div>';
   html += '</div>';
 
-  // Reading card
+  html += '<h3 style="color:var(--navy); margin-top:20px;">✏️ Practice Problems</h3><ul class="qlist">';
+  d.practice.forEach((p,i)=>{ html += qBlockHTML('d'+n+'p'+i, p, (i+1)+'. '); });
+  html += '</ul>';
+
+  html += '<div class="challenge-box"><ul class="qlist" style="gap:0;">'+qBlockHTML('d'+n+'c', d.challenge, '⭐ Challenge: ')+'</ul></div>';
+
+  html += '<div class="gamebreak"><div class="gtext">🧠 <div><b>Brain Break:</b> '+d.game+'</div></div>';
+  html += timerHTML(n);
+  html += '</div>';
+  html += '</div>';
+
   html += '<div class="card reading-card">';
   html += '<div class="story-title">📖 Reading Detective — Charlotte\'s Bow Boutique</div>';
   html += '<h2 style="font-size:19px;color:#B15A7E;">'+r.title+'</h2>';
@@ -696,9 +850,7 @@ function renderDay(n){
   html += '<h3 style="color:var(--navy); font-size:15px; margin-top:16px;">Comprehension Check</h3>';
   r.mc.forEach((q,i)=>{
     html += '<div class="qitem"><div class="qtext">'+(i+1)+'. '+q.q+'</div><div class="mc-row">';
-    q.options.forEach((opt,oi)=>{
-      html += '<button class="mc-btn" onclick="gradeMC(this,'+n+','+i+','+oi+','+q.a+')">'+opt+'</button>';
-    });
+    q.options.forEach((opt,oi)=>{ html += '<button class="mc-btn" onclick="gradeMC(this,'+n+','+i+','+oi+','+q.a+')">'+opt+'</button>'; });
     html += '</div></div>';
   });
   html += '<div class="vocab-row">';
@@ -709,7 +861,6 @@ function renderDay(n){
   html += '</div></div>';
   html += '</div>';
 
-  // Confidence + reflection
   html += '<div class="card">';
   html += '<h3 style="color:var(--navy); margin-top:0;">💙 Confidence Check</h3>';
   html += '<p style="font-size:13.5px; margin:2px 0 4px;">How confident do you feel about today\'s math skill?</p>';
@@ -725,39 +876,16 @@ function renderDay(n){
   html += '</div>';
 
   document.getElementById('content').innerHTML = html;
+  if(!preserveScroll) window.scrollTo(0,0);
 }
 
-function gradePractice(n,i){
-  const d = DAYS[n-1];
-  const val = document.getElementById('d'+n+'q'+i).value;
-  const fb = document.getElementById('fb'+n+'q'+i);
-  const ok = checkAnswer(val, d.practice[i].a);
-  fb.className = 'fb ' + (ok?'ok':'no');
-  fb.textContent = ok ? '✔ Correct! +1 star' : '✘ Try again — check your work.';
-  if(ok){
-    const key = 'p'+n+'q'+i;
-    if(!state.answers[key]){ state.answers[key]=true; state.stars++; renderTopStats(); }
-  }
-}
-function gradeChallenge(n){
-  const d = DAYS[n-1];
-  const val = document.getElementById('d'+n+'chal').value;
-  const fb = document.getElementById('fbchal'+n);
-  const ok = checkAnswer(val, d.challenge.a);
-  fb.className = 'fb ' + (ok?'ok':'no');
-  fb.textContent = ok ? '🌟 Challenge solved! +1 gem' : '✘ Not quite — try again!';
-  if(ok){
-    const key = 'c'+n;
-    if(!state.answers[key]){ state.answers[key]=true; state.gems++; renderTopStats(); }
-  }
-}
 function gradeMC(btn,n,qi,oi,correctIndex){
   const row = btn.parentElement;
   row.querySelectorAll('.mc-btn').forEach(b=>b.classList.remove('correct','wrong'));
   if(oi===correctIndex){ btn.classList.add('correct'); }
   else { btn.classList.add('wrong'); row.children[correctIndex] && row.children[correctIndex].classList.add('correct'); }
-  const key = 'r'+n+'q'+qi;
-  if(oi===correctIndex && !state.answers[key]){ state.answers[key]=true; state.stars++; renderTopStats(); }
+  const key = 'mc'+n+'q'+qi;
+  if(oi===correctIndex && !state.q[key]){ state.q[key]={done:true}; state.stars++; renderTopStats(); }
 }
 function setConfidence(n,i){ state.confidence[n]=i; renderDay(n); }
 function completeDay(n){
@@ -772,12 +900,85 @@ function completeDay(n){
   renderDay(n);
 }
 
+/* ============================= BRAIN BREAK TIMER ============================= */
+function getTimerState(day){
+  if(!state.timerState[day]) state.timerState[day] = {remaining:60, running:false, log:[]};
+  return state.timerState[day];
+}
+function fmtTime(sec){
+  const m = Math.floor(sec/60), s = sec%60;
+  return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+}
+function timerHTML(day){
+  const ts = getTimerState(day);
+  let html = '<div class="timer-box">';
+  html += '<div class="timer-display" id="tdisp_'+day+'">'+fmtTime(ts.remaining)+'</div>';
+  html += '<div class="timer-btns">';
+  html += '<button class="tbtn-start" onclick="startTimer('+day+')">▶ Start 60s</button>';
+  html += '<button class="tbtn-pause" onclick="pauseTimer('+day+')">⏸ Pause</button>';
+  html += '<button class="tbtn-reset" onclick="resetTimer('+day+')">⟲ Reset</button>';
+  html += '</div>';
+  html += '<div class="log-row"><input type="text" id="tlog_'+day+'" placeholder="Log your result (e.g. counted to 90!)"><button onclick="saveTimerLog('+day+')">Save</button></div>';
+  html += '<ul class="log-list" id="tloglist_'+day+'">'+renderLogItems(ts.log)+'</ul>';
+  html += '</div>';
+  return html;
+}
+function renderLogItems(log){
+  if(!log.length) return '<li style="background:transparent;color:#8892a8;">No results logged yet today.</li>';
+  return log.map(l=>'<li>🎀 '+l.result+' <span style="color:#8892a8;">('+l.timeUsed+'s used)</span></li>').join('');
+}
+function clearActiveTimerInterval(){
+  if(timerInterval){ clearInterval(timerInterval); timerInterval=null; }
+}
+function startTimer(day){
+  const ts = getTimerState(day);
+  if(ts.running) return;
+  clearActiveTimerInterval();
+  activeTimerDay = day;
+  ts.running = true;
+  timerInterval = setInterval(()=>{
+    if(ts.remaining>0){
+      ts.remaining--;
+      const el = document.getElementById('tdisp_'+day);
+      if(el) el.textContent = fmtTime(ts.remaining);
+    } else {
+      clearActiveTimerInterval();
+      ts.running=false;
+      const el = document.getElementById('tdisp_'+day);
+      if(el) el.textContent = "TIME'S UP!";
+    }
+  },1000);
+}
+function pauseTimer(day){
+  const ts = getTimerState(day);
+  ts.running = false;
+  clearActiveTimerInterval();
+}
+function resetTimer(day){
+  clearActiveTimerInterval();
+  const ts = getTimerState(day);
+  ts.remaining = 60; ts.running=false;
+  const el = document.getElementById('tdisp_'+day);
+  if(el) el.textContent = fmtTime(60);
+}
+function saveTimerLog(day){
+  const ts = getTimerState(day);
+  const inp = document.getElementById('tlog_'+day);
+  const val = (inp.value||'').trim();
+  if(!val) return;
+  ts.log.unshift({result:val, timeUsed:60-ts.remaining});
+  inp.value='';
+  const list = document.getElementById('tloglist_'+day);
+  if(list) list.innerHTML = renderLogItems(ts.log);
+}
+
 /* ============================= RENDER: FLASHCARDS ============================= */
 function buildFlashOrder(){
   flashOrder = FLASHCARDS.map((c,i)=>i).filter(i=> flashFilter==='All' || FLASHCARDS[i].cat===flashFilter);
   flashIndex = 0;
 }
 function renderFlash(){
+  clearActiveTimerInterval();
   if(flashOrder.length===0) buildFlashOrder();
   const cats = ['All', ...new Set(FLASHCARDS.map(c=>c.cat))];
   const idx = flashOrder[flashIndex];
@@ -800,10 +1001,10 @@ function flashPrev(){ flashIndex = (flashIndex-1+flashOrder.length) % flashOrder
 
 /* ============================= RENDER: DAY 14 FINAL ============================= */
 function renderDay14(){
-  const d = DAYS[12]; // reuse day13 slot? Actually day14 special final challenge
+  clearActiveTimerInterval();
   let html = '<div class="card">';
   html += '<div class="eyebrow">🏆 Final Challenge</div><h2>Day 14 · Level-Up Review</h2>';
-  html += '<p style="font-size:14.5px;">You made it! Answer all 20 mixed questions below, then click "Grade My Challenge" to see your Readiness Score and unlock your certificate.</p>';
+  html += '<p style="font-size:14.5px;">You made it! Answer all 20 mixed questions below, then click "Grade My Challenge" to see your Readiness Score, review any misses, and unlock your certificate.</p>';
   html += '<ul class="qlist">';
   FINAL.forEach((q,i)=>{
     html += '<li class="qitem"><div class="qtext">'+(i+1)+'. '+q.q+'</div><input type="text" id="finalq'+i+'" placeholder="answer"></li>';
@@ -815,10 +1016,10 @@ function renderDay14(){
   document.getElementById('content').innerHTML = html;
 }
 function gradeFinal(){
-  let correct = 0;
+  let correct = 0; const misses=[];
   FINAL.forEach((q,i)=>{
     const val = document.getElementById('finalq'+i).value;
-    if(checkAnswer(val,q.a)) correct++;
+    if(checkAnswer(val,q.a)) correct++; else misses.push(q);
   });
   const pct = Math.round((correct/FINAL.length)*100);
   state.finalScore = pct;
@@ -829,14 +1030,18 @@ function gradeFinal(){
   else if(pct>=70){ msg="⭐ Math Leader — Great job!"; rec="Review the days tied to any missed questions once more, then you'll be fully ready."; }
   else if(pct>=50){ msg="💎 Problem Solver — Solid progress!"; rec="Revisit Days 5–10 (fractions, decimals, algebra) for a few extra minutes this week."; }
   else { msg="🎀 Explorer — Keep leveling up!"; rec="Repeat Days 1–4 and 9–10 to build a stronger foundation, then retake this challenge."; }
+  let reviewHtml = '';
+  if(misses.length){
+    reviewHtml = '<h3 style="color:var(--navy);margin-top:16px;">📚 Review These Before Trying Again</h3>' +
+      misses.map(m=>'<div class="review-item"><b>'+m.q+'</b> — correct answer: <b>'+m.a+'</b></div>').join('');
+  }
   document.getElementById('finalResult').innerHTML =
-    '<div class="notes-box" style="margin-top:16px;"><h3 style="margin-top:0;color:var(--navy)">Score: '+correct+'/'+FINAL.length+' ('+pct+'%)</h3><p><b>'+msg+'</b></p><p>'+rec+'</p><button class="complete-btn" onclick="currentView=\'cert\';render()">Go to My Certificate →</button></div>';
+    '<div class="recap-box" style="margin-top:16px;"><h3 style="margin-top:0;color:var(--navy)">Score: '+correct+'/'+FINAL.length+' ('+pct+'%)</h3><p><b>'+msg+'</b></p><p>'+rec+'</p>'+reviewHtml+'<button class="complete-btn" onclick="currentView=\'cert\';render()">Go to My Certificate →</button></div>';
 }
 
 /* ============================= RENDER: CERTIFICATE ============================= */
 function renderCert(){
-  const done = totalCompleted();
-  const level = levelFor(done);
+  clearActiveTimerInterval();
   let html = '<div class="card no-print" style="text-align:center;">';
   html += '<div class="eyebrow">🏆 Certificate</div><h2>You Did It!</h2>';
   html += '<p>Type your name below, then print or screenshot your certificate to keep forever.</p>';
@@ -869,6 +1074,14 @@ function renderCertBody(){
 
 /* ============================= MASTER RENDER ============================= */
 function render(){
+  const targetDayMatch = currentView.match(/^day(\d+)$/);
+  const targetDay = targetDayMatch ? parseInt(targetDayMatch[1]) : null;
+  if(timerInterval && activeTimerDay !== targetDay){
+    clearActiveTimerInterval();
+    const ts = state.timerState[activeTimerDay];
+    if(ts) ts.running = false;
+    activeTimerDay = null;
+  }
   renderTopStats();
   renderNav();
   if(currentView==='home') renderHome();
@@ -880,7 +1093,6 @@ function render(){
     if(m) renderDay(parseInt(m[1]));
     else renderHome();
   }
-  window.scrollTo(0,0);
 }
 render();
 </script>
